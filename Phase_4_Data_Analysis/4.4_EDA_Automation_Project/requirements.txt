@@ -1,0 +1,38 @@
+# Core dependencies for EDA Automation Tool
+
+# Data manipulation and analysis
+pandas>=1.5.0
+numpy>=1.21.0
+
+# Visualization
+matplotlib>=3.5.0
+seaborn>=0.11.0
+plotly>=5.0.0
+
+# Statistical analysis
+scipy>=1.7.0
+scikit-learn>=1.0.0
+
+# Data quality and validation
+great-expectations>=0.15.0
+
+# Progress bars and utilities
+tqdm>=4.64.0
+colorama>=0.4.6
+
+# Configuration management
+pyyaml>=6.0
+
+# Optional: For advanced analysis
+# featuretools>=1.20.0  # Uncomment for automated feature engineering
+# umap-learn>=0.5.0     # Uncomment for UMAP dimensionality reduction
+
+# Development dependencies (install with pip install -e ".[dev]")
+# pytest>=6.0
+# pytest-cov
+# black
+# flake8
+# mypy
+
+# Streamlit UI (install with pip install -e ".[streamlit]")
+# streamlit>=1.20.0
