@@ -9,23 +9,25 @@ This repository contains a comprehensive AI roadmap implementation with structur
 
 ## 📁 Project Structure
 
-```
 AI_roadmap/
 ├── ai_roadmap.md                    # Complete roadmap document
 ├── Phase_1_Programming_Foundation/
-│   ├── 1.1_Data_Structures_Algorithms/
+│   ├── 0_Phase_1_Overview.ipynb
+│   ├── 1.0_Initial_Directory/
+│   │   └── jupyter_demo.ipynb
+│   ├── 1.1_Python_fundamentals/
+│   │   └── python_fundamentals.py
+│   ├── 1.2_Data_Structures_Algorithms/
 │   │   └── data_structures_algorithms.py
-│   ├── 1.2_OOP_Complexity_Analysis/
+│   ├── 1.3_OOP_Complexity_Analysis/
 │   │   └── oop_complexity.py
-│   ├── 1.3_Advanced_Python_Concepts/
+│   ├── 1.4_Advanced_Python_Concepts/
 │   │   └── advanced_python.py
-│   ├── 1.4_Virtual_Environment_Management/
+│   ├── 1.5_Virtual_Environment_Management/
 │   │   ├── requirements.txt
 │   │   ├── environment.yml
 │   │   ├── pyproject.toml
 │   │   └── setup_environment.py
-│   ├── 1.5_Jupyter_Notebooks/
-│   │   └── jupyter_demo.ipynb
 │   ├── 1.6_Data_Science_Tools/
 │   │   └── data_science_tools.py
 │   └── 1.7_Python_Mini_Project/
@@ -37,32 +39,27 @@ AI_roadmap/
     │   └── inferential_statistics.py
     └── 2.3_Applied_Statistics_Project/
         └── applied_statistics_project.py
-```
 
 ## 🎯 Learning Path
 
 ### Phase 1: Programming Foundation
 
-#### 1.1 Data Structures & Algorithms
-**File:** `Phase_1_Programming_Foundation/1.1_Data_Structures_Algorithms/data_structures_algorithms.py`
+#### 1.0 Initial Directory - Jupyter Notebooks for Experimentation
+**File:** `Phase_1_Programming_Foundation/1.0_Initial_Directory/jupyter_demo.ipynb`
 
 **Topics Covered:**
-- Array-based data structures (Stack, Queue)
-- Linked List implementation
-- Binary Search Tree
-- Hash Table with collision resolution
-- Sorting algorithms (Bubble, Quick, Merge)
-- Searching algorithms (Binary, Linear)
-- Graph implementations (BFS, DFS)
-- Dynamic Programming examples
+- Jupyter basics (cells, magic commands)
+- Interactive visualizations
+- Data analysis workflows
+- Notebook export options
 
-**Key Learning Outcomes:**
-- Master fundamental data structures
-- Understand algorithm complexity analysis
-- Implement efficient algorithms
+**Key Features:**
+- Interactive widgets and plots
+- Magic commands demonstration
+- Data exploration examples
 
-#### 1.2 Object-Oriented Programming & Complexity Analysis
-**File:** `Phase_1_Programming_Foundation/1.2_OOP_Complexity_Analysis/oop_complexity.py`
+#### 1.1 Python Fundamentals
+**File:** `Phase_1_Programming_Foundation/1.1_Python_fundamentals/python_fundamentals.py`
 
 **Topics Covered:**
 - OOP principles (encapsulation, inheritance, polymorphism)
@@ -76,8 +73,8 @@ AI_roadmap/
 - Apply design patterns appropriately
 - Analyze code performance and complexity
 
-#### 1.3 Advanced Python Concepts
-**File:** `Phase_1_Programming_Foundation/1.3_Advanced_Python_Concepts/advanced_python.py`
+#### 1.2 Data Structures & Algorithms
+**File:** `Phase_1_Programming_Foundation/1.2_Data_Structures_Algorithms/data_structures_algorithms.py`
 
 **Topics Covered:**
 - Decorators (function and class decorators)
@@ -91,7 +88,8 @@ AI_roadmap/
 - Master advanced language features
 - Create reusable utilities
 
-#### 1.4 Virtual Environment Management
+#### 1.3 Object-Oriented Programming & Complexity Analysis
+**File:** `Phase_1_Programming_Foundation/1.3_OOP_Complexity_Analysis/oop_complexity.py`
 **Files:** `Phase_1_Programming_Foundation/1.4_Virtual_Environment_Management/`
 
 **Topics Covered:**
@@ -111,20 +109,6 @@ conda env create -f environment.yml
 # poetry
 poetry install
 ```
-
-#### 1.5 Jupyter Notebooks for Experimentation
-**File:** `Phase_1_Programming_Foundation/1.5_Jupyter_Notebooks/jupyter_demo.ipynb`
-
-**Topics Covered:**
-- Jupyter basics (cells, magic commands)
-- Interactive visualizations
-- Data analysis workflows
-- Notebook export options
-
-**Key Features:**
-- Interactive widgets and plots
-- Magic commands demonstration
-- Data exploration examples
 
 #### 1.6 Data Science Tools
 **File:** `Phase_1_Programming_Foundation/1.6_Data_Science_Tools/data_science_tools.py`
@@ -211,19 +195,19 @@ cd AI_roadmap
 
 **Option A: pip + virtualenv**
 ```bash
-cd Phase_1_Programming_Foundation/1.4_Virtual_Environment_Management/
+cd Phase_1_Programming_Foundation/1.5_Virtual_Environment_Management/
 python setup_environment.py
 ```
 
 **Option B: Conda**
 ```bash
-conda env create -f Phase_1_Programming_Foundation/1.4_Virtual_Environment_Management/environment.yml
+conda env create -f Phase_1_Programming_Foundation/1.5_Virtual_Environment_Management/environment.yml
 conda activate ai_roadmap_env
 ```
 
 **Option C: Poetry**
 ```bash
-cd Phase_1_Programming_Foundation/1.4_Virtual_Environment_Management/
+cd Phase_1_Programming_Foundation/1.5_Virtual_Environment_Management/
 poetry install
 ```
 

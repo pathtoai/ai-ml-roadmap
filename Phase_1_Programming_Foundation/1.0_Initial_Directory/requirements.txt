@@ -1,0 +1,10 @@
+jupyter
+jupyterlab
+numpy
+pandas
+matplotlib
+seaborn
+ipywidgets
+plotly
+scikit-learn
+statsmodels
