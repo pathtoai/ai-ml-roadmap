@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Part 4: Searching Algorithms</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); overflow: hidden; height: 100vh; }
+        .container { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+        .slide { display: none; width: 100%; height: calc(100vh - 80px); padding: 40px 60px;
+            background: white; overflow-y: auto; animation: fadeIn 0.5s ease-in; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.5em; color: #8b5cf6; margin-bottom: 10px; text-align: center; }
+        .subtitle { text-align: center; color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .story-section { background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #8b5cf6; }
+        .story-section h2 { color: #333; margin-bottom: 15px; }
+        .story-section p { line-height: 1.8; font-size: 1.1em; color: #444; }
+        .demo-box { background: #f8f9fa; border: 2px solid #8b5cf6; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .demo-title { font-size: 1.4em; color: #8b5cf6; margin-bottom: 15px; font-weight: bold; }
+        button { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color: white; border: none;
+            padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1em; transition: transform 0.2s; margin: 5px; }
+        button:hover { transform: scale(1.05); }
+        input { padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; margin: 10px 0; width: 150px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; border: 2px solid #8b5cf6; }
+        .visual-box { background: white; border: 2px solid #8b5cf6; border-radius: 8px; padding: 20px; margin: 15px 0;
+            min-height: 150px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
+        .array-item { width: 50px; height: 50px; background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            color: white; display: flex; align-items: center; justify-content: center; border-radius: 8px;
+            font-weight: bold; font-size: 1.1em; transition: all 0.3s; }
+        .array-item.checking { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); transform: scale(1.15); }
+        .array-item.found { background: linear-gradient(135deg, #10b981 0%, #059669 100%); transform: scale(1.2); }
+        .array-item.eliminated { opacity: 0.3; }
+        .output-box { background: #1e293b; color: #10b981; padding: 20px; border-radius: 8px; margin-top: 15px;
+            border: 2px solid #8b5cf6; min-height: 60px; font-family: 'Courier New', monospace; white-space: pre-wrap; }
+        .step-indicator { background: #ede9fe; padding: 10px; border-radius: 6px; margin: 10px 0; font-family: 'Courier New', monospace; }
+        .navigation { position: fixed; bottom: 0; left: 0; right: 0; height: 80px;
+            background: rgba(139, 92, 246, 0.95); display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .nav-btn { background: white; color: #8b5cf6; padding: 12px 30px; border-radius: 25px; border: none;
+            cursor: pointer; font-size: 1em; font-weight: bold; transition: all 0.3s; text-decoration: none; }
+        .nav-btn:hover { transform: scale(1.05); }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, #8b5cf6 0%, #6d28d9 100%); transition: width 0.3s; z-index: 1000; }
+        .slide-counter { color: white; font-size: 1em; font-weight: bold; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; line-height: 1.6; font-size: 0.9em; }
+        .python-keyword { color: #f59e0b; }
+        .python-string { color: #10b981; }
+        .python-number { color: #8b5cf6; }
+        .python-comment { color: #6b7280; }
+        .python-function { color: #3b82f6; }
+        code { background: #1e293b; color: #10b981; padding: 4px 8px; border-radius: 4px; font-family: 'Courier New', monospace; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="container">
+        <!-- Slide 1: Linear Search -->
+        <div class="slide active">
+            <h1>🔍 Linear Search</h1>
+            <p class="subtitle">The Simple Approach - O(n)</p>
+            <div class="story-section">
+                <h2>How Linear Search Works</h2>
+                <p>Linear search is the simplest search algorithm. It checks every element one by one until it finds the target or reaches the end.</p>
+                <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n) - worst case checks all n elements<br>
+                <strong>Space Complexity:</strong> O(1) - no extra space needed<br>
+                <strong>When to use:</strong> Small datasets, unsorted data, or when you need to check every element anyway.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎮 Interactive Linear Search</div>
+                <div style="margin: 15px 0;">
+                    <input type="number" id="linearTarget" placeholder="Search for">
+                    <button onclick="runLinearSearch()">🔍 Linear Search</button>
+                    <button onclick="generateArray()">🔄 New Array</button>
+                </div>
+                <div class="visual-box" id="linearVisual"></div>
+                <div class="step-indicator" id="linearInfo">Click "New Array" to start</div>
+                <div class="output-box" id="linearOutput">Results will appear here</div>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">💻 Linear Search Code</div>
+                <pre><span class="python-keyword">def</span> <span class="python-function">linear_search</span>(arr, target):
+    <span class="python-string">"""
+    Search for target in array sequentially.
+    Returns index if found, -1 otherwise.
+    """</span>
+    <span class="python-keyword">for</span> i <span class="python-keyword">in</span> <span class="python-function">range</span>(<span class="python-function">len</span>(arr)):
+        <span class="python-keyword">if</span> arr[i] == target:
+            <span class="python-keyword">return</span> i  <span class="python-comment"># Found!</span>
+    <span class="python-keyword">return</span> <span class="python-number">-1</span>  <span class="python-comment"># Not found</span>
+
+<span class="python-comment"># Example usage</span>
+numbers = [<span class="python-number">64</span>, <span class="python-number">34</span>, <span class="python-number">25</span>, <span class="python-number">12</span>, <span class="python-number">22</span>, <span class="python-number">11</span>, <span class="python-number">90</span>]
+result = linear_search(numbers, <span class="python-number">22</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Found at index: {result}"</span>)  <span class="python-comment"># Output: Found at index: 4</span></pre>
+            </div>
+        </div>
+
+        <!-- Slide 2: Binary Search -->
+        <div class="slide">
+            <h1>⚡ Binary Search</h1>
+            <p class="subtitle">The Fast Approach - O(log n)</p>
+            <div class="story-section">
+                <h2>How Binary Search Works</h2>
+                <p>Binary search is like looking up a word in a dictionary. You don't start from page 1—you open to the middle, see if your word comes before or after, and eliminate half the pages. Repeat!</p>
+                <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(log n) - eliminates half each step<br>
+                <strong>Space Complexity:</strong> O(1) iterative, O(log n) recursive<br>
+                <strong>Requirement:</strong> Array MUST be sorted<br>
+                <strong>When to use:</strong> Large sorted datasets where speed matters.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎮 Interactive Binary Search</div>
+                <div style="margin: 15px 0;">
+                    <input type="number" id="binaryTarget" placeholder="Search for">
+                    <button onclick="runBinarySearch()">⚡ Binary Search</button>
+                    <button onclick="generateSortedArray()">🔄 New Sorted Array</button>
+                </div>
+                <div class="visual-box" id="binaryVisual"></div>
+                <div class="step-indicator" id="binaryInfo">Click "New Sorted Array" to start</div>
+                <div class="output-box" id="binaryOutput">Results will appear here</div>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">💻 Binary Search Code</div>
+                <pre><span class="python-keyword">def</span> <span class="python-function">binary_search</span>(arr, target):
+    <span class="python-string">"""
+    Search for target in SORTED array using divide & conquer.
+    Returns index if found, -1 otherwise.
+    """</span>
+    left, right = <span class="python-number">0</span>, <span class="python-function">len</span>(arr) - <span class="python-number">1</span>
+    
+    <span class="python-keyword">while</span> left <= right:
+        mid = (left + right) // <span class="python-number">2</span>  <span class="python-comment"># Find middle</span>
+        
+        <span class="python-keyword">if</span> arr[mid] == target:
+            <span class="python-keyword">return</span> mid  <span class="python-comment"># Found!</span>
+        <span class="python-keyword">elif</span> arr[mid] < target:
+            left = mid + <span class="python-number">1</span>  <span class="python-comment"># Search right half</span>
+        <span class="python-keyword">else</span>:
+            right = mid - <span class="python-number">1</span>  <span class="python-comment"># Search left half</span>
+    
+    <span class="python-keyword">return</span> <span class="python-number">-1</span>  <span class="python-comment"># Not found</span>
+
+<span class="python-comment"># Example usage</span>
+numbers = [<span class="python-number">11</span>, <span class="python-number">12</span>, <span class="python-number">22</span>, <span class="python-number">25</span>, <span class="python-number">34</span>, <span class="python-number">64</span>, <span class="python-number">90</span>]  <span class="python-comment"># MUST be sorted!</span>
+result = binary_search(numbers, <span class="python-number">25</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Found at index: {result}"</span>)  <span class="python-comment"># Output: Found at index: 3</span></pre>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🐢 Linear Search</h3>
+                    <ul style="margin-left: 20px; line-height: 2;">
+                        <li><strong>Time:</strong> O(n)</li>
+                        <li><strong>Works on:</strong> Any array</li>
+                        <li><strong>Best for:</strong> Small/unsorted data</li>
+                        <li><strong>Example:</strong> 1000 items = 1000 checks</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🚀 Binary Search</h3>
+                    <ul style="margin-left: 20px; line-height: 2;">
+                        <li><strong>Time:</strong> O(log n)</li>
+                        <li><strong>Works on:</strong> Sorted arrays only</li>
+                        <li><strong>Best for:</strong> Large sorted data</li>
+                        <li><strong>Example:</strong> 1000 items = 10 checks</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <a href="3_stacks_queues.html" class="nav-btn">⬅️ Previous File</a>
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">⬅️ Previous</button>
+        <span class="slide-counter" id="counter">1 / 2</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next ➡️</button>
+        <a href="5_sorting.html" class="nav-btn">Next File ➡️</a>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 2;
+        const slides = document.querySelectorAll('.slide');
+        let searchArray = [];
+        let sortedArray = [];
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) slide.classList.add('active');
+            });
+            document.getElementById('progressBar').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+            document.getElementById('counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlide(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        function generateArray() {
+            searchArray = Array.from({length: 10}, () => Math.floor(Math.random() * 100));
+            renderArray('linearVisual', searchArray);
+            document.getElementById('linearInfo').textContent = `Array generated with ${searchArray.length} elements`;
+            document.getElementById('linearOutput').textContent = 'Enter a number and click Linear Search';
+        }
+
+        function generateSortedArray() {
+            sortedArray = Array.from({length: 10}, () => Math.floor(Math.random() * 100)).sort((a, b) => a - b);
+            renderArray('binaryVisual', sortedArray);
+            document.getElementById('binaryInfo').textContent = `Sorted array generated with ${sortedArray.length} elements`;
+            document.getElementById('binaryOutput').textContent = 'Enter a number and click Binary Search';
+        }
+
+        function renderArray(containerId, arr, highlightIdx = -1, checkingIdx = -1, eliminatedIdxs = []) {
+            const container = document.getElementById(containerId);
+            if (arr.length === 0) {
+                container.innerHTML = '<p style="color: #999;">Click "New Array" to generate</p>';
+                return;
+            }
+            container.innerHTML = arr.map((val, idx) => {
+                let className = 'array-item';
+                if (idx === highlightIdx) className += ' found';
+                else if (idx === checkingIdx) className += ' checking';
+                else if (eliminatedIdxs.includes(idx)) className += ' eliminated';
+                return `<div class="${className}">${val}</div>`;
+            }).join('');
+        }
+
+        async function runLinearSearch() {
+            const target = parseInt(document.getElementById('linearTarget').value);
+            if (isNaN(target) || searchArray.length === 0) return;
+
+            let steps = 0;
+            let found = false;
+            
+            for (let i = 0; i < searchArray.length; i++) {
+                steps++;
+                renderArray('linearVisual', searchArray, -1, i);
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                if (searchArray[i] === target) {
+                    renderArray('linearVisual', searchArray, i);
+                    document.getElementById('linearOutput').textContent = 
+                        `✅ Found ${target} at index ${i}\nSteps taken: ${steps}\nComparisons: ${steps}`;
+                    found = true;
+                    break;
+                }
+            }
+            
+            if (!found) {
+                renderArray('linearVisual', searchArray);
+                document.getElementById('linearOutput').textContent = 
+                    `❌ ${target} not found in array\nSteps taken: ${steps}\nComparisons: ${steps}`;
+            }
+        }
+
+        async function runBinarySearch() {
+            const target = parseInt(document.getElementById('binaryTarget').value);
+            if (isNaN(target) || sortedArray.length === 0) return;
+
+            let left = 0, right = sortedArray.length - 1;
+            let steps = 0;
+            let eliminated = [];
+            
+            while (left <= right) {
+                steps++;
+                const mid = Math.floor((left + right) / 2);
+                
+                renderArray('binaryVisual', sortedArray, -1, mid, eliminated);
+                await new Promise(resolve => setTimeout(resolve, 800));
+                
+                if (sortedArray[mid] === target) {
+                    renderArray('binaryVisual', sortedArray, mid, -1, eliminated);
+                    document.getElementById('binaryOutput').textContent = 
+                        `✅ Found ${target} at index ${mid}\nSteps taken: ${steps}\nElements eliminated: ${eliminated.length}`;
+                    return;
+                } else if (sortedArray[mid] < target) {
+                    for (let i = left; i <= mid; i++) eliminated.push(i);
+                    left = mid + 1;
+                } else {
+                    for (let i = mid; i <= right; i++) eliminated.push(i);
+                    right = mid - 1;
+                }
+            }
+            
+            renderArray('binaryVisual', sortedArray, -1, -1, eliminated);
+            document.getElementById('binaryOutput').textContent = 
+                `❌ ${target} not found in array\nSteps taken: ${steps}\nElements eliminated: ${eliminated.length}`;
+        }
+
+        updateSlide();
+        generateArray();
+        generateSortedArray();
+    </script>
+</body>
+</html>

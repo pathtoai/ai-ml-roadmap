@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOP Part 1: Introduction to OOP</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); overflow: hidden; height: 100vh; }
+        .container { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+        .slide { display: none; width: 100%; height: calc(100vh - 80px); padding: 40px 60px;
+            background: white; overflow-y: auto; animation: fadeIn 0.5s ease-in; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.5em; color: #ec4899; margin-bottom: 10px; text-align: center; }
+        .subtitle { text-align: center; color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .story-section { background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #ec4899; }
+        .story-section h2 { color: #333; margin-bottom: 15px; }
+        .story-section p { line-height: 1.8; font-size: 1.1em; color: #444; }
+        .demo-box { background: #f8f9fa; border: 2px solid #ec4899; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .demo-title { font-size: 1.4em; color: #ec4899; margin-bottom: 15px; font-weight: bold; }
+        button { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); color: white; border: none;
+            padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1em; transition: transform 0.2s; margin: 5px; }
+        button:hover { transform: scale(1.05); }
+        input { padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; margin: 10px 5px; width: 150px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; border: 2px solid #ec4899; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .highlight { background: #fef3c7; padding: 20px; border-radius: 10px; border-left: 4px solid #f59e0b; margin: 20px 0; }
+        .navigation { position: fixed; bottom: 0; left: 0; right: 0; height: 80px;
+            background: rgba(236, 72, 153, 0.95); display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .nav-btn { background: white; color: #ec4899; padding: 12px 30px; border-radius: 25px; border: none;
+            cursor: pointer; font-size: 1em; font-weight: bold; transition: all 0.3s; text-decoration: none; }
+        .nav-btn:hover { transform: scale(1.05); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, #ec4899 0%, #be185d 100%); transition: width 0.3s; z-index: 1000; }
+        .slide-counter { color: white; font-size: 1em; font-weight: bold; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; line-height: 1.6; font-size: 0.9em; }
+        .python-keyword { color: #f59e0b; }
+        .python-string { color: #10b981; }
+        .python-number { color: #8b5cf6; }
+        .python-comment { color: #6b7280; }
+        .python-function { color: #3b82f6; }
+        code { background: #1e293b; color: #10b981; padding: 4px 8px; border-radius: 4px; font-family: 'Courier New', monospace; }
+        .object-box { background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border: 2px solid #ec4899;
+            padding: 20px; border-radius: 10px; margin: 15px 0; }
+        .object-property { background: white; padding: 10px; margin: 5px 0; border-radius: 6px; border-left: 3px solid #ec4899; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="container">
+        <!-- Slide 1: Welcome -->
+        <div class="slide active">
+            <h1>🎯 Object-Oriented Programming</h1>
+            <p class="subtitle">Building Software the Right Way</p>
+            <div class="story-section">
+                <h2>Why OOP? A Real Story</h2>
+                <p>In the 1990s, software projects were becoming nightmares. A small change in one part would break everything. Code was impossible to reuse. Teams couldn't work together effectively.</p>
+                <p style="margin-top: 15px;">Then came <strong>Object-Oriented Programming</strong>. By organizing code into "objects" that mirror real-world things, software became modular, reusable, and maintainable.</p>
+                <p style="margin-top: 15px;">Today, OOP powers everything: Java (Android apps), Python (AI/ML), C++ (games), JavaScript (web apps). It's not just a paradigm—it's <strong>the industry standard</strong>.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎯 What You'll Master</div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>🏗️ Core Concepts</h3>
+                        <ul style="margin-left: 20px; line-height: 2;">
+                            <li>Classes & Objects</li>
+                            <li>Attributes & Methods</li>
+                            <li>Constructors</li>
+                            <li>Instance vs Class</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🔐 Four Pillars</h3>
+                        <ul style="margin-left: 20px; line-height: 2;">
+                            <li>Encapsulation</li>
+                            <li>Abstraction</li>
+                            <li>Inheritance</li>
+                            <li>Polymorphism</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight">
+                <h3>💡 Key Insight</h3>
+                <p>OOP is about thinking in terms of <strong>objects</strong> (things) rather than functions (actions). A car object has properties (color, speed) and behaviors (accelerate, brake). This mirrors how we naturally think about the world!</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Classes & Objects -->
+        <div class="slide">
+            <h1>🏗️ Classes & Objects</h1>
+            <p class="subtitle">The Blueprint and The Building</p>
+            <div class="story-section">
+                <h2>Understanding the Difference</h2>
+                <p><strong>Class:</strong> A blueprint or template. Like architectural plans for a house—defines what a house should have (rooms, doors, windows) but isn't a house itself.</p>
+                <p style="margin-top: 15px;"><strong>Object:</strong> An actual instance created from the class. Like a real house built from the plans. You can build many houses from one blueprint.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎮 Interactive: Create Your First Class</div>
+                <div style="margin: 15px 0;">
+                    <input type="text" id="dogName" placeholder="Dog name">
+                    <input type="text" id="dogBreed" placeholder="Breed">
+                    <input type="number" id="dogAge" placeholder="Age">
+                    <button onclick="createDog()">🐕 Create Dog Object</button>
+                    <button onclick="clearDogs()">🗑️ Clear All</button>
+                </div>
+                <div id="dogObjects"></div>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">💻 Python Class Syntax</div>
+                <pre><span class="python-comment"># Define a class (blueprint)</span>
+<span class="python-keyword">class</span> <span class="python-function">Dog</span>:
+    <span class="python-comment"># Constructor - runs when object is created</span>
+    <span class="python-keyword">def</span> <span class="python-function">__init__</span>(<span class="python-keyword">self</span>, name, breed, age):
+        <span class="python-keyword">self</span>.name = name      <span class="python-comment"># Attribute</span>
+        <span class="python-keyword">self</span>.breed = breed    <span class="python-comment"># Attribute</span>
+        <span class="python-keyword">self</span>.age = age        <span class="python-comment"># Attribute</span>
+    
+    <span class="python-comment"># Method (behavior)</span>
+    <span class="python-keyword">def</span> <span class="python-function">bark</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">return</span> <span class="python-string">f"{self.name} says Woof!"</span>
+    
+    <span class="python-keyword">def</span> <span class="python-function">get_info</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">return</span> <span class="python-string">f"{self.name} is a {self.age} year old {self.breed}"</span>
+
+<span class="python-comment"># Create objects (instances)</span>
+dog1 = Dog(<span class="python-string">"Buddy"</span>, <span class="python-string">"Golden Retriever"</span>, <span class="python-number">3</span>)
+dog2 = Dog(<span class="python-string">"Max"</span>, <span class="python-string">"Beagle"</span>, <span class="python-number">5</span>)
+
+<span class="python-comment"># Use objects</span>
+<span class="python-function">print</span>(dog1.bark())        <span class="python-comment"># Buddy says Woof!</span>
+<span class="python-function">print</span>(dog2.get_info())    <span class="python-comment"># Max is a 5 year old Beagle</span></pre>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>📝 Key Terms</h3>
+                    <ul style="margin-left: 20px; line-height: 2;">
+                        <li><strong>Class:</strong> Blueprint/template</li>
+                        <li><strong>Object:</strong> Instance of a class</li>
+                        <li><strong>Attribute:</strong> Data/property (name, age)</li>
+                        <li><strong>Method:</strong> Function/behavior (bark, run)</li>
+                        <li><strong>self:</strong> Refers to the object itself</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🎯 Real-World Examples</h3>
+                    <ul style="margin-left: 20px; line-height: 2;">
+                        <li><strong>User class:</strong> username, email, login()</li>
+                        <li><strong>Car class:</strong> color, speed, accelerate()</li>
+                        <li><strong>BankAccount:</strong> balance, deposit(), withdraw()</li>
+                        <li><strong>Product:</strong> name, price, apply_discount()</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">⬅️ Previous</button>
+        <span class="slide-counter" id="counter">1 / 2</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next ➡️</button>
+        <a href="2_encapsulation.html" class="nav-btn">Next File ➡️</a>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 2;
+        const slides = document.querySelectorAll('.slide');
+        let dogs = [];
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) slide.classList.add('active');
+            });
+            document.getElementById('progressBar').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+            document.getElementById('counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlide(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        function createDog() {
+            const name = document.getElementById('dogName').value.trim();
+            const breed = document.getElementById('dogBreed').value.trim();
+            const age = document.getElementById('dogAge').value;
+            
+            if (name && breed && age) {
+                dogs.push({ name, breed, age: parseInt(age) });
+                document.getElementById('dogName').value = '';
+                document.getElementById('dogBreed').value = '';
+                document.getElementById('dogAge').value = '';
+                renderDogs();
+            }
+        }
+
+        function renderDogs() {
+            const container = document.getElementById('dogObjects');
+            if (dogs.length === 0) {
+                container.innerHTML = '<p style="color: #999; text-align: center; margin: 20px 0;">No dogs created yet</p>';
+                return;
+            }
+            container.innerHTML = dogs.map((dog, idx) => `
+                <div class="object-box">
+                    <h4 style="color: #ec4899; margin-bottom: 10px;">🐕 Dog Object #${idx + 1}</h4>
+                    <div class="object-property"><strong>name:</strong> "${dog.name}"</div>
+                    <div class="object-property"><strong>breed:</strong> "${dog.breed}"</div>
+                    <div class="object-property"><strong>age:</strong> ${dog.age}</div>
+                    <button onclick="dogBark(${idx})" style="margin-top: 10px;">🔊 Bark</button>
+                    <button onclick="dogInfo(${idx})" style="margin-top: 10px;">ℹ️ Get Info</button>
+                </div>
+            `).join('');
+        }
+
+        function dogBark(idx) {
+            alert(`${dogs[idx].name} says Woof! 🐕`);
+        }
+
+        function dogInfo(idx) {
+            const dog = dogs[idx];
+            alert(`${dog.name} is a ${dog.age} year old ${dog.breed}`);
+        }
+
+        function clearDogs() {
+            dogs = [];
+            renderDogs();
+        }
+
+        updateSlide();
+        renderDogs();
+    </script>
+</body>
+</html>

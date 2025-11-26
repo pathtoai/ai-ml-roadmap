@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Part 2: Arrays & Lists</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); overflow: hidden; height: 100vh; }
+        .container { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+        .slide { display: none; width: 100%; height: calc(100vh - 80px); padding: 40px 60px;
+            background: white; overflow-y: auto; animation: fadeIn 0.5s ease-in; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.5em; color: #8b5cf6; margin-bottom: 10px; text-align: center; }
+        .subtitle { text-align: center; color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .story-section { background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #8b5cf6; }
+        .story-section h2 { color: #333; margin-bottom: 15px; }
+        .story-section p { line-height: 1.8; font-size: 1.1em; color: #444; }
+        .demo-box { background: #f8f9fa; border: 2px solid #8b5cf6; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .demo-title { font-size: 1.4em; color: #8b5cf6; margin-bottom: 15px; font-weight: bold; }
+        button { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color: white; border: none;
+            padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1em; transition: transform 0.2s; margin: 5px; }
+        button:hover { transform: scale(1.05); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        input { padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; margin: 10px 0; width: 150px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; border: 2px solid #8b5cf6; }
+        .visual-box { background: white; border: 2px solid #8b5cf6; border-radius: 8px; padding: 20px; margin: 15px 0;
+            min-height: 200px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
+        .array-item { width: 60px; height: 60px; background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            color: white; display: flex; align-items: center; justify-content: center; border-radius: 8px;
+            font-weight: bold; font-size: 1.2em; transition: all 0.3s; }
+        .array-item.highlight { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); transform: scale(1.2); }
+        .step-indicator { background: #ede9fe; padding: 10px; border-radius: 6px; margin: 10px 0; font-family: 'Courier New', monospace; }
+        .navigation { position: fixed; bottom: 0; left: 0; right: 0; height: 80px;
+            background: rgba(139, 92, 246, 0.95); display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .nav-btn { background: white; color: #8b5cf6; padding: 12px 30px; border-radius: 25px; border: none;
+            cursor: pointer; font-size: 1em; font-weight: bold; transition: all 0.3s; text-decoration: none; }
+        .nav-btn:hover { transform: scale(1.05); }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, #8b5cf6 0%, #6d28d9 100%); transition: width 0.3s; z-index: 1000; }
+        .slide-counter { color: white; font-size: 1em; font-weight: bold; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; line-height: 1.6; font-size: 0.9em; }
+        .python-keyword { color: #f59e0b; }
+        .python-string { color: #10b981; }
+        .python-number { color: #8b5cf6; }
+        .python-comment { color: #6b7280; }
+        .python-function { color: #3b82f6; }
+        code { background: #1e293b; color: #10b981; padding: 4px 8px; border-radius: 4px; font-family: 'Courier New', monospace; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="container">
+        <!-- Slide 1: Arrays -->
+        <div class="slide active">
+            <h1>📦 Arrays & Lists</h1>
+            <p class="subtitle">Sequential Data Storage</p>
+            <div class="story-section">
+                <h2>The Most Fundamental Structure</h2>
+                <p>Arrays are like parking spaces in a row—each spot has a number, and you can drive directly to any spot instantly. This is why arrays have <strong>O(1) access time</strong>.</p>
+                <p style="margin-top: 15px;">In Python, lists are dynamic arrays that can grow and shrink, making them incredibly versatile.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎮 Interactive Array Visualizer</div>
+                <div style="margin: 15px 0;">
+                    <input type="number" id="arrayValue" placeholder="Enter value">
+                    <button onclick="arrayPush()">➕ Append</button>
+                    <button onclick="arrayPop()">➖ Pop</button>
+                    <button onclick="arrayInsert()">⬇️ Insert at Start</button>
+                    <button onclick="arrayClear()">🗑️ Clear</button>
+                </div>
+                <div class="visual-box" id="arrayVisual">
+                    <p style="color: #999;">Array is empty</p>
+                </div>
+                <div class="step-indicator" id="arrayInfo">Operations: 0 | Length: 0</div>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>✅ Array Strengths</h3>
+                    <ul style="margin-left: 20px; line-height: 2;">
+                        <li><strong>O(1)</strong> access by index</li>
+                        <li><strong>O(1)</strong> append (amortized)</li>
+                        <li>Cache-friendly (contiguous memory)</li>
+                        <li>Simple and intuitive</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>❌ Array Weaknesses</h3>
+                    <ul style="margin-left: 20px; line-height: 2;">
+                        <li><strong>O(n)</strong> insert/delete (middle)</li>
+                        <li>Fixed size (static arrays)</li>
+                        <li>Expensive to resize</li>
+                        <li>Wasted space if sparse</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Python List Operations -->
+        <div class="slide">
+            <h1>💻 Python List Operations</h1>
+            <p class="subtitle">Common Operations & Complexity</p>
+            <div class="demo-box">
+                <div class="demo-title">📝 Creating & Accessing Lists</div>
+                <pre><span class="python-comment"># Creating lists</span>
+numbers = [<span class="python-number">1</span>, <span class="python-number">2</span>, <span class="python-number">3</span>, <span class="python-number">4</span>, <span class="python-number">5</span>]
+mixed = [<span class="python-string">"hello"</span>, <span class="python-number">42</span>, <span class="python-keyword">True</span>, <span class="python-number">3.14</span>]
+
+<span class="python-comment"># Access - O(1)</span>
+first = numbers[<span class="python-number">0</span>]      <span class="python-comment"># 1</span>
+last = numbers[<span class="python-number">-1</span>]     <span class="python-comment"># 5</span>
+middle = numbers[<span class="python-number">2</span>]    <span class="python-comment"># 3</span>
+
+<span class="python-comment"># Slicing - O(k) where k is slice size</span>
+first_three = numbers[<span class="python-number">0</span>:<span class="python-number">3</span>]  <span class="python-comment"># [1, 2, 3]</span>
+last_two = numbers[<span class="python-number">-2</span>:]      <span class="python-comment"># [4, 5]</span></pre>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">✏️ Modifying Lists</div>
+                <pre><span class="python-comment"># Append - O(1) amortized</span>
+numbers.append(<span class="python-number">6</span>)          <span class="python-comment"># [1, 2, 3, 4, 5, 6]</span>
+
+<span class="python-comment"># Insert - O(n)</span>
+numbers.insert(<span class="python-number">0</span>, <span class="python-number">0</span>)       <span class="python-comment"># [0, 1, 2, 3, 4, 5, 6]</span>
+numbers.insert(<span class="python-number">3</span>, <span class="python-number">99</span>)      <span class="python-comment"># Insert at index 3</span>
+
+<span class="python-comment"># Delete - O(n)</span>
+numbers.remove(<span class="python-number">3</span>)          <span class="python-comment"># Remove first occurrence of 3</span>
+numbers.pop()              <span class="python-comment"># Remove last - O(1)</span>
+numbers.pop(<span class="python-number">0</span>)            <span class="python-comment"># Remove first - O(n)</span>
+<span class="python-keyword">del</span> numbers[<span class="python-number">2</span>]            <span class="python-comment"># Delete by index - O(n)</span>
+
+<span class="python-comment"># Search - O(n)</span>
+<span class="python-keyword">if</span> <span class="python-number">4</span> <span class="python-keyword">in</span> numbers:
+    index = numbers.index(<span class="python-number">4</span>)
+
+<span class="python-comment"># Sort - O(n log n)</span>
+numbers.sort()             <span class="python-comment"># In-place</span>
+sorted_nums = <span class="python-function">sorted</span>(numbers)  <span class="python-comment"># Returns new list</span>
+
+<span class="python-comment"># Reverse - O(n)</span>
+numbers.reverse()
+reversed_nums = numbers[::<span class="python-number">-1</span>]  <span class="python-comment"># Slice notation</span></pre>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🔍 List Comprehensions - Pythonic Way</div>
+                <pre><span class="python-comment"># Traditional loop</span>
+squares = []
+<span class="python-keyword">for</span> i <span class="python-keyword">in</span> <span class="python-function">range</span>(<span class="python-number">10</span>):
+    squares.append(i ** <span class="python-number">2</span>)
+
+<span class="python-comment"># List comprehension - cleaner and faster</span>
+squares = [i ** <span class="python-number">2</span> <span class="python-keyword">for</span> i <span class="python-keyword">in</span> <span class="python-function">range</span>(<span class="python-number">10</span>)]
+
+<span class="python-comment"># With condition</span>
+evens = [i <span class="python-keyword">for</span> i <span class="python-keyword">in</span> <span class="python-function">range</span>(<span class="python-number">20</span>) <span class="python-keyword">if</span> i % <span class="python-number">2</span> == <span class="python-number">0</span>]
+
+<span class="python-comment"># Nested comprehension</span>
+matrix = [[i*j <span class="python-keyword">for</span> j <span class="python-keyword">in</span> <span class="python-function">range</span>(<span class="python-number">3</span>)] <span class="python-keyword">for</span> i <span class="python-keyword">in</span> <span class="python-function">range</span>(<span class="python-number">3</span>)]</pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <a href="1_dsa_intro.html" class="nav-btn">⬅️ Previous File</a>
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">⬅️ Previous</button>
+        <span class="slide-counter" id="counter">1 / 2</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next ➡️</button>
+        <a href="3_stacks_queues.html" class="nav-btn">Next File ➡️</a>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 2;
+        const slides = document.querySelectorAll('.slide');
+        let myArray = [];
+        let operations = 0;
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) slide.classList.add('active');
+            });
+            document.getElementById('progressBar').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+            document.getElementById('counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) { currentSlide--; updateSlide(); }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        function renderArray() {
+            const visual = document.getElementById('arrayVisual');
+            if (myArray.length === 0) {
+                visual.innerHTML = '<p style="color: #999;">Array is empty</p>';
+            } else {
+                visual.innerHTML = myArray.map((val, idx) => 
+                    `<div class="array-item" title="Index ${idx}">${val}</div>`
+                ).join('');
+            }
+            document.getElementById('arrayInfo').textContent = `Operations: ${operations} | Length: ${myArray.length}`;
+        }
+
+        function arrayPush() {
+            const val = document.getElementById('arrayValue').value;
+            if (val) {
+                myArray.push(val);
+                operations++;
+                document.getElementById('arrayValue').value = '';
+                renderArray();
+            }
+        }
+
+        function arrayPop() {
+            if (myArray.length > 0) {
+                myArray.pop();
+                operations++;
+                renderArray();
+            }
+        }
+
+        function arrayInsert() {
+            const val = document.getElementById('arrayValue').value;
+            if (val) {
+                myArray.unshift(val);
+                operations++;
+                document.getElementById('arrayValue').value = '';
+                renderArray();
+            }
+        }
+
+        function arrayClear() {
+            myArray = [];
+            operations = 0;
+            renderArray();
+        }
+
+        updateSlide();
+        renderArray();
+    </script>
+</body>
+</html>

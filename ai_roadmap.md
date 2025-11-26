@@ -1,10 +1,35 @@
-# AI Roadmap - Comprehensive Six-Phase Learning Path
+# AI/ML Roadmap - Comprehensive 7-Phase Learning Path
 
-## Overview -
+## Overview
 
-This comprehensive roadmap outlines a structured approach to building complete expertise for AI/ML engineering. The curriculum spans six phases that establish programming fundamentals, mathematical foundations, data engineering skills, data analysis capabilities, machine learning mastery, and production MLOps expertise necessary for modern AI work.
+This comprehensive roadmap outlines a structured approach to building complete expertise for AI/ML engineering. The curriculum spans **seven phases** that establish programming fundamentals, mathematical foundations, data engineering skills, data analysis capabilities, machine learning mastery, MLOps expertise, and advanced deep learning techniques necessary for modern AI work.
 
-## Phase 1: Programming Foundation
+## Complete Learning Path
+
+The roadmap is organized into seven progressive phases:
+
+### **Phase 1: Programming Foundation** (4-6 weeks)
+Python fundamentals, data structures, algorithms, OOP, and development tools
+
+### **Phase 2: Mathematical Foundation** (3-4 weeks)
+Probability, statistics, hypothesis testing, and applied statistical analysis
+
+### **Phase 3: Data Engineering** (4-5 weeks)
+SQL mastery, data pipelines, ETL processes, and big data orchestration
+
+### **Phase 4: Data Analysis** (3-4 weeks)
+EDA, feature engineering, advanced analysis, and automated reporting
+
+### **Phase 5: Machine Learning** (5-6 weeks)
+Classical ML algorithms, neural networks, and model deployment
+
+### **Phase 6: MLOps & ML System Design** (3-4 weeks)
+Production ML infrastructure, deployment patterns, and system architecture
+
+### **Phase 7: Deep Learning** (6-8 weeks)
+PyTorch fundamentals, computer vision, NLP, and advanced architectures
+
+**Total Duration:** 6-12 months | **Skill Level:** Beginner to Production-Ready
 
 ### 1.1 Data Structures & Algorithms
 **Duration:** 2-3 weeks

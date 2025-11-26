@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complexity Part 2: Practice & Summary</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); overflow: hidden; height: 100vh; }
+        .container { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+        .slide { display: none; width: 100%; height: calc(100vh - 80px); padding: 40px 60px;
+            background: white; overflow-y: auto; animation: fadeIn 0.5s ease-in; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.5em; color: #06b6d4; margin-bottom: 10px; text-align: center; }
+        .subtitle { text-align: center; color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .story-section { background: linear-gradient(135deg, #cffafe 0%, #a5f3fc 100%);
+            padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #06b6d4; }
+        .story-section h2 { color: #333; margin-bottom: 15px; }
+        .story-section p { line-height: 1.8; font-size: 1.1em; color: #444; }
+        .demo-box { background: #f8f9fa; border: 2px solid #06b6d4; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .demo-title { font-size: 1.4em; color: #06b6d4; margin-bottom: 15px; font-weight: bold; }
+        button { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); color: white; border: none;
+            padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1em; transition: transform 0.2s; margin: 5px; }
+        button:hover { transform: scale(1.05); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; border: 2px solid #06b6d4; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .highlight { background: #fef3c7; padding: 20px; border-radius: 10px; border-left: 4px solid #f59e0b; margin: 20px 0; }
+        .navigation { position: fixed; bottom: 0; left: 0; right: 0; height: 80px;
+            background: rgba(6, 182, 212, 0.95); display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .nav-btn { background: white; color: #06b6d4; padding: 12px 30px; border-radius: 25px; border: none;
+            cursor: pointer; font-size: 1em; font-weight: bold; transition: all 0.3s; text-decoration: none; }
+        .nav-btn:hover { transform: scale(1.05); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, #06b6d4 0%, #0891b2 100%); transition: width 0.3s; z-index: 1000; }
+        .slide-counter { color: white; font-size: 1em; font-weight: bold; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; line-height: 1.6; font-size: 0.85em; }
+        .python-keyword { color: #f59e0b; }
+        .python-string { color: #10b981; }
+        .python-number { color: #8b5cf6; }
+        .python-comment { color: #6b7280; }
+        .python-function { color: #3b82f6; }
+        .output-box { background: #1e293b; color: #10b981; padding: 20px; border-radius: 8px; margin-top: 15px;
+            border: 2px solid #06b6d4; min-height: 60px; font-family: 'Courier New', monospace; white-space: pre-wrap; }
+        .quiz-option { background: #f8f9fa; padding: 15px; margin: 10px 0; border-radius: 8px; border: 2px solid #ddd;
+            cursor: pointer; transition: all 0.3s; }
+        .quiz-option:hover { border-color: #06b6d4; transform: translateX(5px); }
+        .quiz-option.correct { background: #d1fae5; border-color: #10b981; }
+        .quiz-option.wrong { background: #fecaca; border-color: #dc2626; }
+        .success-banner { background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            padding: 30px; border-radius: 15px; text-align: center; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="container">
+        <!-- Slide 1: Practice Problems -->
+        <div class="slide active">
+            <h1>🎯 Complexity Analysis Practice</h1>
+            <p class="subtitle">Test Your Understanding</p>
+            <div class="story-section">
+                <h2>Analyze These Code Snippets</h2>
+                <p>The best way to master complexity analysis is practice. Look at each code snippet and determine its time and space complexity.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🧩 Problem 1: What's the Time Complexity?</div>
+                <pre><span class="python-keyword">def</span> <span class="python-function">mystery_function</span>(arr):
+    <span class="python-keyword">for</span> i <span class="python-keyword">in</span> <span class="python-function">range</span>(<span class="python-function">len</span>(arr)):
+        <span class="python-keyword">for</span> j <span class="python-keyword">in</span> <span class="python-function">range</span>(<span class="python-function">len</span>(arr)):
+            <span class="python-function">print</span>(arr[i] + arr[j])</pre>
+                <div class="quiz-option" onclick="checkAnswer(1, 'a', false)">A) O(n)</div>
+                <div class="quiz-option" onclick="checkAnswer(1, 'b', true)">B) O(n²)</div>
+                <div class="quiz-option" onclick="checkAnswer(1, 'c', false)">C) O(log n)</div>
+                <div class="quiz-option" onclick="checkAnswer(1, 'd', false)">D) O(1)</div>
+                <div class="output-box" id="answer1">Select an answer</div>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🧩 Problem 2: What's the Space Complexity?</div>
+                <pre><span class="python-keyword">def</span> <span class="python-function">create_copy</span>(arr):
+    new_arr = []
+    <span class="python-keyword">for</span> item <span class="python-keyword">in</span> arr:
+        new_arr.append(item)
+    <span class="python-keyword">return</span> new_arr</pre>
+                <div class="quiz-option" onclick="checkAnswer(2, 'a', false)">A) O(1)</div>
+                <div class="quiz-option" onclick="checkAnswer(2, 'b', true)">B) O(n)</div>
+                <div class="quiz-option" onclick="checkAnswer(2, 'c', false)">C) O(n²)</div>
+                <div class="quiz-option" onclick="checkAnswer(2, 'd', false)">D) O(log n)</div>
+                <div class="output-box" id="answer2">Select an answer</div>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🧩 Problem 3: What's the Time Complexity?</div>
+                <pre><span class="python-keyword">def</span> <span class="python-function">find_element</span>(arr, target):
+    left, right = <span class="python-number">0</span>, <span class="python-function">len</span>(arr) - <span class="python-number">1</span>
+    <span class="python-keyword">while</span> left <= right:
+        mid = (left + right) // <span class="python-number">2</span>
+        <span class="python-keyword">if</span> arr[mid] == target:
+            <span class="python-keyword">return</span> mid
+        <span class="python-keyword">elif</span> arr[mid] < target:
+            left = mid + <span class="python-number">1</span>
+        <span class="python-keyword">else</span>:
+            right = mid - <span class="python-number">1</span>
+    <span class="python-keyword">return</span> <span class="python-number">-1</span></pre>
+                <div class="quiz-option" onclick="checkAnswer(3, 'a', false)">A) O(n)</div>
+                <div class="quiz-option" onclick="checkAnswer(3, 'b', false)">B) O(n²)</div>
+                <div class="quiz-option" onclick="checkAnswer(3, 'c', true)">C) O(log n)</div>
+                <div class="quiz-option" onclick="checkAnswer(3, 'd', false)">D) O(1)</div>
+                <div class="output-box" id="answer3">Select an answer</div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Summary -->
+        <div class="slide">
+            <h1>🎓 OOP & Complexity Mastery!</h1>
+            <p class="subtitle">Course Complete</p>
+            <div class="success-banner">
+                <h2>🏆 Congratulations!</h2>
+                <p style="font-size: 1.1em; margin-top: 10px;">You've mastered Object-Oriented Programming and Complexity Analysis!</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">📚 What You've Learned</div>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>🏗️ OOP Basics</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.95em;">
+                            <li>Classes & Objects</li>
+                            <li>Attributes & Methods</li>
+                            <li>Constructors</li>
+                            <li>self keyword</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>🔐 Four Pillars</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.95em;">
+                            <li>Encapsulation</li>
+                            <li>Abstraction</li>
+                            <li>Inheritance</li>
+                            <li>Polymorphism</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>📈 Complexity</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.95em;">
+                            <li>Time Complexity</li>
+                            <li>Space Complexity</li>
+                            <li>Big O Notation</li>
+                            <li>Trade-offs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🗺️ Quick Reference</div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>🎯 OOP Principles</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.9em;">
+                            <li><strong>Encapsulation:</strong> Bundle data, hide details</li>
+                            <li><strong>Inheritance:</strong> Reuse code via parent-child</li>
+                            <li><strong>Polymorphism:</strong> Same interface, different behavior</li>
+                            <li><strong>Abstraction:</strong> Hide complexity, show essentials</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>⏱️ Complexity Cheat Sheet</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.9em;">
+                            <li><strong>O(1):</strong> Best - constant time</li>
+                            <li><strong>O(log n):</strong> Great - logarithmic</li>
+                            <li><strong>O(n):</strong> Good - linear</li>
+                            <li><strong>O(n log n):</strong> OK - linearithmic</li>
+                            <li><strong>O(n²):</strong> Slow - quadratic</li>
+                            <li><strong>O(2ⁿ):</strong> Avoid - exponential</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight">
+                <h3>🚀 Next Steps</h3>
+                <ol style="margin-left: 25px; line-height: 2; margin-top: 10px;">
+                    <li><strong>Practice OOP:</strong> Build projects using classes (game, library system)</li>
+                    <li><strong>Design Patterns:</strong> Learn common OOP patterns (Singleton, Factory, Observer)</li>
+                    <li><strong>Analyze Code:</strong> Review your algorithms for time/space complexity</li>
+                    <li><strong>Optimize:</strong> Improve slow algorithms using better data structures</li>
+                    <li><strong>Interview Prep:</strong> Practice explaining complexity in interviews</li>
+                </ol>
+            </div>
+            <div style="text-align: center; margin-top: 30px; padding: 30px; background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); border-radius: 15px; color: white;">
+                <h2 style="font-size: 2.5em; margin-bottom: 15px;">🎯 You're OOP & Complexity Ready!</h2>
+                <p style="font-size: 1.3em;">Build better software with clean, efficient code!</p>
+                <p style="font-size: 1.1em; margin-top: 15px; opacity: 0.9;">class Success(Achievement): pass</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <a href="4_complexity_intro.html" class="nav-btn">⬅️ Previous File</a>
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">⬅️ Previous</button>
+        <span class="slide-counter" id="counter">1 / 2</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next ➡️</button>
+        <a href="1_oop_intro.html" class="nav-btn">🔄 Start Over</a>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 2;
+        const slides = document.querySelectorAll('.slide');
+        let answered = {1: false, 2: false, 3: false};
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) slide.classList.add('active');
+            });
+            document.getElementById('progressBar').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+            document.getElementById('counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlide(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        function checkAnswer(problem, option, isCorrect) {
+            if (answered[problem]) return;
+            
+            answered[problem] = true;
+            const outputId = `answer${problem}`;
+            const options = document.querySelectorAll(`#${outputId}`).item(0).parentElement.querySelectorAll('.quiz-option');
+            
+            options.forEach(opt => {
+                const text = opt.textContent.trim();
+                if (text.startsWith(option.toUpperCase())) {
+                    opt.classList.add(isCorrect ? 'correct' : 'wrong');
+                }
+            });
+            
+            let explanation = '';
+            if (problem === 1) {
+                explanation = isCorrect ? 
+                    '✅ Correct! Two nested loops over the same array = O(n²)\nEach loop runs n times: n × n = n²' :
+                    '❌ Wrong. Two nested loops = O(n²), not O(n)\nOuter loop: n times, Inner loop: n times → n × n = n²';
+            } else if (problem === 2) {
+                explanation = isCorrect ?
+                    '✅ Correct! Creating a new array of size n = O(n) space\nWe store n elements in new_arr' :
+                    '❌ Wrong. We create a new array with n elements = O(n) space\nThe new_arr grows with input size';
+            } else if (problem === 3) {
+                explanation = isCorrect ?
+                    '✅ Correct! Binary search eliminates half each step = O(log n)\nDivide and conquer: n → n/2 → n/4 → ... → 1' :
+                    '❌ Wrong. This is binary search = O(log n)\nWe divide the search space in half each iteration';
+            }
+            
+            document.getElementById(outputId).textContent = explanation;
+        }
+
+        updateSlide();
+    </script>
+</body>
+</html>

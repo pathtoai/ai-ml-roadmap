@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Part 6: Hash Tables & Summary</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); overflow: hidden; height: 100vh; }
+        .container { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+        .slide { display: none; width: 100%; height: calc(100vh - 80px); padding: 40px 60px;
+            background: white; overflow-y: auto; animation: fadeIn 0.5s ease-in; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.5em; color: #8b5cf6; margin-bottom: 10px; text-align: center; }
+        .subtitle { text-align: center; color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .story-section { background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #8b5cf6; }
+        .story-section h2 { color: #333; margin-bottom: 15px; }
+        .story-section p { line-height: 1.8; font-size: 1.1em; color: #444; }
+        .demo-box { background: #f8f9fa; border: 2px solid #8b5cf6; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .demo-title { font-size: 1.4em; color: #8b5cf6; margin-bottom: 15px; font-weight: bold; }
+        button { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color: white; border: none;
+            padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1em; transition: transform 0.2s; margin: 5px; }
+        button:hover { transform: scale(1.05); }
+        input { padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; margin: 10px 5px; width: 150px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; border: 2px solid #8b5cf6; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .hash-table { background: white; border: 2px solid #8b5cf6; border-radius: 8px; padding: 15px; margin: 15px 0; }
+        .hash-entry { background: #ede9fe; padding: 10px; margin: 5px 0; border-radius: 6px; display: flex; justify-content: space-between; }
+        .output-box { background: #1e293b; color: #10b981; padding: 20px; border-radius: 8px; margin-top: 15px;
+            border: 2px solid #8b5cf6; min-height: 60px; font-family: 'Courier New', monospace; white-space: pre-wrap; }
+        .navigation { position: fixed; bottom: 0; left: 0; right: 0; height: 80px;
+            background: rgba(139, 92, 246, 0.95); display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .nav-btn { background: white; color: #8b5cf6; padding: 12px 30px; border-radius: 25px; border: none;
+            cursor: pointer; font-size: 1em; font-weight: bold; transition: all 0.3s; text-decoration: none; }
+        .nav-btn:hover { transform: scale(1.05); }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, #8b5cf6 0%, #6d28d9 100%); transition: width 0.3s; z-index: 1000; }
+        .slide-counter { color: white; font-size: 1em; font-weight: bold; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; line-height: 1.6; font-size: 0.9em; }
+        .python-keyword { color: #f59e0b; }
+        .python-string { color: #10b981; }
+        .python-number { color: #8b5cf6; }
+        .python-comment { color: #6b7280; }
+        .python-function { color: #3b82f6; }
+        .success-banner { background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            padding: 30px; border-radius: 15px; text-align: center; margin: 20px 0; }
+        .highlight { background: #fef3c7; padding: 20px; border-radius: 10px; border-left: 4px solid #f59e0b; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="container">
+        <!-- Slide 1: Hash Tables -->
+        <div class="slide active">
+            <h1>🗂️ Hash Tables (Dictionaries)</h1>
+            <p class="subtitle">Lightning Fast Lookups - O(1)</p>
+            <div class="story-section">
+                <h2>What is a Hash Table?</h2>
+                <p>A hash table is like a library's card catalog. Instead of searching through every book, you look up the exact location using an index. Hash tables use a <strong>hash function</strong> to convert keys into array indices.</p>
+                <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(1) average for insert, delete, search<br>
+                <strong>Space Complexity:</strong> O(n)<br>
+                <strong>Real-world uses:</strong> Database indexing, caching, symbol tables, counting frequencies.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎮 Interactive Hash Table</div>
+                <div style="margin: 15px 0;">
+                    <input type="text" id="hashKey" placeholder="Key">
+                    <input type="text" id="hashValue" placeholder="Value">
+                    <button onclick="hashInsert()">➕ Insert</button>
+                    <button onclick="hashSearch()">🔍 Search</button>
+                    <button onclick="hashDelete()">🗑️ Delete</button>
+                    <button onclick="hashClear()">Clear All</button>
+                </div>
+                <div class="hash-table" id="hashDisplay">
+                    <p style="color: #999; text-align: center;">Hash table is empty</p>
+                </div>
+                <div class="output-box" id="hashOutput">Operations will appear here</div>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>💻 Python Dictionary (Hash Table)</h3>
+                    <pre style="font-size: 0.85em;"><span class="python-comment"># Create dictionary</span>
+phonebook = {
+    <span class="python-string">"Alice"</span>: <span class="python-string">"555-1234"</span>,
+    <span class="python-string">"Bob"</span>: <span class="python-string">"555-5678"</span>
+}
+
+<span class="python-comment"># Insert - O(1)</span>
+phonebook[<span class="python-string">"Charlie"</span>] = <span class="python-string">"555-9012"</span>
+
+<span class="python-comment"># Search - O(1)</span>
+<span class="python-keyword">if</span> <span class="python-string">"Alice"</span> <span class="python-keyword">in</span> phonebook:
+    <span class="python-function">print</span>(phonebook[<span class="python-string">"Alice"</span>])
+
+<span class="python-comment"># Delete - O(1)</span>
+<span class="python-keyword">del</span> phonebook[<span class="python-string">"Bob"</span>]
+
+<span class="python-comment"># Iterate</span>
+<span class="python-keyword">for</span> name, number <span class="python-keyword">in</span> phonebook.items():
+    <span class="python-function">print</span>(<span class="python-string">f"{name}: {number}"</span>)</pre>
+                </div>
+                <div class="card">
+                    <h3>🎯 Common Use Cases</h3>
+                    <ul style="margin-left: 20px; line-height: 2;">
+                        <li><strong>Caching:</strong> Store computed results</li>
+                        <li><strong>Counting:</strong> Frequency of elements</li>
+                        <li><strong>Lookup Tables:</strong> Fast key-value retrieval</li>
+                        <li><strong>Sets:</strong> Check membership quickly</li>
+                        <li><strong>Grouping:</strong> Group items by category</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight">
+                <h3>⚡ Why Hash Tables are Fast</h3>
+                <p>Hash functions convert keys to array indices in constant time. Instead of searching through n items (O(n)), you jump directly to the location (O(1))!</p>
+                <p style="margin-top: 10px;"><strong>Example:</strong> Finding a phone number in a 1 million entry phonebook takes 1 operation with a hash table vs up to 1 million with linear search.</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Summary -->
+        <div class="slide">
+            <h1>🎓 DSA Mastery Complete!</h1>
+            <p class="subtitle">Your Journey Summary</p>
+            <div class="success-banner">
+                <h2>🏆 Congratulations!</h2>
+                <p style="font-size: 1.1em; margin-top: 10px;">You've learned the fundamental data structures and algorithms that power modern software!</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">📚 What You've Mastered</div>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>📊 Data Structures</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.95em;">
+                            <li>Arrays & Lists</li>
+                            <li>Stacks (LIFO)</li>
+                            <li>Queues (FIFO)</li>
+                            <li>Hash Tables</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>⚡ Algorithms</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.95em;">
+                            <li>Linear Search</li>
+                            <li>Binary Search</li>
+                            <li>Bubble Sort</li>
+                            <li>Quick Sort</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>📈 Concepts</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.95em;">
+                            <li>Big O Notation</li>
+                            <li>Time Complexity</li>
+                            <li>Space Complexity</li>
+                            <li>Trade-offs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🗺️ Quick Reference Guide</div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>🔍 When to Use What</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.9em;">
+                            <li><strong>Need fast access by index?</strong> → Array/List</li>
+                            <li><strong>Need LIFO (undo/redo)?</strong> → Stack</li>
+                            <li><strong>Need FIFO (task queue)?</strong> → Queue</li>
+                            <li><strong>Need fast lookup?</strong> → Hash Table</li>
+                            <li><strong>Data is sorted?</strong> → Binary Search</li>
+                            <li><strong>Need to sort?</strong> → Quick Sort</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>⏱️ Complexity Cheat Sheet</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.9em;">
+                            <li><strong>O(1):</strong> Constant - Best!</li>
+                            <li><strong>O(log n):</strong> Logarithmic - Great!</li>
+                            <li><strong>O(n):</strong> Linear - Good</li>
+                            <li><strong>O(n log n):</strong> Linearithmic - OK</li>
+                            <li><strong>O(n²):</strong> Quadratic - Slow</li>
+                            <li><strong>O(2ⁿ):</strong> Exponential - Avoid!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight">
+                <h3>🚀 Next Steps</h3>
+                <ol style="margin-left: 25px; line-height: 2; margin-top: 10px;">
+                    <li><strong>Practice on LeetCode/HackerRank:</strong> Solve 2-3 problems daily</li>
+                    <li><strong>Learn Advanced Structures:</strong> Trees, Graphs, Heaps</li>
+                    <li><strong>Study Advanced Algorithms:</strong> Dynamic Programming, Greedy</li>
+                    <li><strong>Build Projects:</strong> Apply DSA to real problems</li>
+                    <li><strong>Interview Prep:</strong> Practice coding interviews</li>
+                </ol>
+            </div>
+            <div style="text-align: center; margin-top: 30px; padding: 30px; background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); border-radius: 15px; color: white;">
+                <h2 style="font-size: 2.5em; margin-bottom: 15px;">🎯 You're Now DSA Ready!</h2>
+                <p style="font-size: 1.3em;">Keep practicing and building. Every expert was once a beginner!</p>
+                <p style="font-size: 1.1em; margin-top: 15px; opacity: 0.9;">from algorithms import success</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <a href="5_sorting.html" class="nav-btn">⬅️ Previous File</a>
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">⬅️ Previous</button>
+        <span class="slide-counter" id="counter">1 / 2</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next ➡️</button>
+        <a href="1_dsa_intro.html" class="nav-btn">🔄 Start Over</a>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 2;
+        const slides = document.querySelectorAll('.slide');
+        let hashTable = {};
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) slide.classList.add('active');
+            });
+            document.getElementById('progressBar').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+            document.getElementById('counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlide(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        function renderHashTable() {
+            const display = document.getElementById('hashDisplay');
+            const keys = Object.keys(hashTable);
+            if (keys.length === 0) {
+                display.innerHTML = '<p style="color: #999; text-align: center;">Hash table is empty</p>';
+            } else {
+                display.innerHTML = keys.map(key => 
+                    `<div class="hash-entry"><strong>${key}</strong> <span>${hashTable[key]}</span></div>`
+                ).join('');
+            }
+        }
+
+        function hashInsert() {
+            const key = document.getElementById('hashKey').value.trim();
+            const value = document.getElementById('hashValue').value.trim();
+            if (key && value) {
+                const isUpdate = key in hashTable;
+                hashTable[key] = value;
+                document.getElementById('hashKey').value = '';
+                document.getElementById('hashValue').value = '';
+                document.getElementById('hashOutput').textContent = 
+                    isUpdate ? `✏️ Updated: ${key} = ${value}` : `✅ Inserted: ${key} = ${value}\nOperation: O(1)`;
+                renderHashTable();
+            }
+        }
+
+        function hashSearch() {
+            const key = document.getElementById('hashKey').value.trim();
+            if (key) {
+                if (key in hashTable) {
+                    document.getElementById('hashOutput').textContent = 
+                        `✅ Found: ${key} = ${hashTable[key]}\nOperation: O(1)`;
+                } else {
+                    document.getElementById('hashOutput').textContent = 
+                        `❌ Key "${key}" not found\nOperation: O(1)`;
+                }
+            }
+        }
+
+        function hashDelete() {
+            const key = document.getElementById('hashKey').value.trim();
+            if (key) {
+                if (key in hashTable) {
+                    const value = hashTable[key];
+                    delete hashTable[key];
+                    document.getElementById('hashOutput').textContent = 
+                        `🗑️ Deleted: ${key} = ${value}\nOperation: O(1)`;
+                    renderHashTable();
+                } else {
+                    document.getElementById('hashOutput').textContent = 
+                        `❌ Key "${key}" not found`;
+                }
+            }
+        }
+
+        function hashClear() {
+            hashTable = {};
+            renderHashTable();
+            document.getElementById('hashOutput').textContent = '🗑️ Hash table cleared';
+        }
+
+        updateSlide();
+        renderHashTable();
+    </script>
+</body>
+</html>

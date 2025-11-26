@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Mini Project</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); overflow: hidden; height: 100vh; }
+        .container { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+        .slide { display: none; width: 100%; height: calc(100vh - 80px); padding: 40px 60px;
+            background: white; overflow-y: auto; animation: fadeIn 0.5s ease-in; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.5em; color: #f97316; margin-bottom: 10px; text-align: center; }
+        .subtitle { text-align: center; color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .story-section { background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+            padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #f97316; }
+        .story-section h2 { color: #333; margin-bottom: 15px; }
+        .story-section p { line-height: 1.8; font-size: 1.1em; color: #444; }
+        .demo-box { background: #f8f9fa; border: 2px solid #f97316; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .demo-title { font-size: 1.4em; color: #f97316; margin-bottom: 15px; font-weight: bold; }
+        button { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: white; border: none;
+            padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1em; transition: transform 0.2s; margin: 5px; }
+        button:hover { transform: scale(1.05); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; border: 2px solid #f97316; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .highlight { background: #fef3c7; padding: 20px; border-radius: 10px; border-left: 4px solid #f59e0b; margin: 20px 0; }
+        .warning { background: #fee2e2; padding: 20px; border-radius: 10px; border-left: 4px solid #ef4444; margin: 20px 0; }
+        .navigation { position: fixed; bottom: 0; left: 0; right: 0; height: 80px;
+            background: rgba(249, 115, 22, 0.95); display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .nav-btn { background: white; color: #f97316; padding: 12px 30px; border-radius: 25px; border: none;
+            cursor: pointer; font-size: 1em; font-weight: bold; transition: all 0.3s; }
+        .nav-btn:hover { transform: scale(1.05); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, #f97316 0%, #ea580c 100%); transition: width 0.3s; z-index: 1000; }
+        .slide-counter { color: white; font-size: 1em; font-weight: bold; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; line-height: 1.6; font-size: 0.9em; }
+        .python-keyword { color: #f59e0b; }
+        .python-string { color: #10b981; }
+        .python-comment { color: #6b7280; }
+        .python-function { color: #3b82f6; }
+        code { background: #1e293b; color: #10b981; padding: 4px 8px; border-radius: 4px; font-family: 'Courier New', monospace; }
+        ul { margin-left: 20px; line-height: 2; }
+        .output-box { background: #f0fdf4; border: 2px solid #10b981; padding: 15px; border-radius: 8px; margin: 15px 0; }
+        .output-title { color: #059669; font-weight: bold; margin-bottom: 10px; }
+        .step-box { background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%); 
+            padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 3px solid #f97316; }
+        .step-number { display: inline-block; background: #f97316; color: white; width: 30px; height: 30px; 
+            border-radius: 50%; text-align: center; line-height: 30px; font-weight: bold; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="container">
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <h1>🐍 Python Mini Project</h1>
+            <p class="subtitle">Apply Your Skills to Build Something Real</p>
+            <div class="story-section">
+                <h2>Why Build Projects?</h2>
+                <p>The best way to learn programming is by building real projects. Mini projects help you:</p>
+                <ul>
+                    <li><strong>Apply concepts</strong> you've learned</li>
+                    <li><strong>Solve problems</strong> creatively</li>
+                    <li><strong>Build portfolio</strong> pieces</li>
+                    <li><strong>Gain confidence</strong> in your skills</li>
+                </ul>
+                <p style="margin-top: 15px;">This presentation will guide you through planning, building, and completing your first Python project!</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎯 What You'll Learn</div>
+                <div class="grid-3">
+                    <div class="card"><h3>📝 Planning</h3><p>Define scope & features</p></div>
+                    <div class="card"><h3>💻 Development</h3><p>Coding best practices</p></div>
+                    <div class="card"><h3>🧪 Testing</h3><p>Ensure reliability</p></div>
+                    <div class="card"><h3>📚 Documentation</h3><p>Explain your work</p></div>
+                    <div class="card"><h3>🚀 Deployment</h3><p>Share your project</p></div>
+                    <div class="card"><h3>🔍 Debugging</h3><p>Fix issues</p></div>
+                </div>
+            </div>
+            <div class="highlight">
+                <h3>💡 Key Insight</h3>
+                <p>Start small! A well-executed small project is better than an unfinished ambitious one.</p>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+            <h1>💡 Project Ideas</h1>
+            <p class="subtitle">Choose Something That Excites You!</p>
+            <div class="story-section">
+                <h2>Finding Inspiration</h2>
+                <p>Good projects solve real problems or explore interesting concepts. Consider:</p>
+                <ul>
+                    <li>What tasks do you do manually that could be automated?</li>
+                    <li>What data would you like to analyze or visualize?</li>
+                    <li>What games or tools would you find useful?</li>
+                </ul>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎯 Example Project Ideas</div>
+                <div class="grid-3">
+                    <div class="card"><h3>📝 Todo App</h3><p>Manage tasks with CLI/GUI</p></div>
+                    <div class="card"><h3>🌦️ Weather App</h3><p>Fetch API data & display</p></div>
+                    <div class="card"><h3>📊 Data Analyzer</h3><p>Process CSV/Excel files</p></div>
+                    <div class="card"><h3>🎮 Text Adventure</h3><p>Interactive story game</p></div>
+                    <div class="card"><h3>📅 Calendar Tool</h3><p>Manage events/reminders</p></div>
+                    <div class="card"><h3>📝 Blog Engine</h3><p>Simple CMS with Flask</p></div>
+                </div>
+            </div>
+            <div class="highlight">
+                <h3>💡 Pro Tip</h3>
+                <p>Choose a project slightly above your current skill level - this is how you grow!</p>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+            <h1>📝 Project Planning</h1>
+            <p class="subtitle">Define Your Scope and Features</p>
+            <div class="story-section">
+                <h2>Why Plan?</h2>
+                <p>Proper planning prevents:</p>
+                <ul>
+                    <li>Scope creep (project getting too big)</li>
+                    <li>Getting stuck halfway</li>
+                    <li>Missing key features</li>
+                    <li>Wasting time on unimportant details</li>
+                </ul>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">📋 Planning Steps</div>
+                <div class="step-box"><span class="step-number">1</span><strong>Define the Purpose</strong><p>What problem does it solve? Who is it for?</p></div>
+                <div class="step-box"><span class="step-number">2</span><strong>List Core Features</strong><p>Must-have functionality (keep it small!)</p></div>
+                <div class="step-box"><span class="step-number">3</span><strong>List Nice-to-Haves</strong><p>Optional features if time permits</p></div>
+                <div class="step-box"><span class="step-number">4</span><strong>Sketch the Flow</strong><p>How users will interact with it</p></div>
+                <div class="step-box"><span class="step-number">5</span><strong>Tech Stack</strong><p>Libraries/frameworks you'll use</p></div>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <h1>💻 Development</h1>
+            <p class="subtitle">Building Your Project Step by Step</p>
+            <div class="story-section">
+                <h2>Development Best Practices</h2>
+                <p>Follow these principles to write maintainable, professional code:</p>
+                <ul>
+                    <li><strong>Modular design</strong>: Break into small functions</li>
+                    <li><strong>Clear naming</strong>: Variables/functions should be self-documenting</li>
+                    <li><strong>Comments</strong>: Explain why, not what</li>
+                    <li><strong>Version control</strong>: Use Git from day one</li>
+                </ul>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🚀 Development Workflow</div>
+                <div class="step-box"><span class="step-number">1</span><strong>Setup</strong><p>Create project structure and virtual environment</p></div>
+                <div class="step-box"><span class="step-number">2</span><strong>Core Features</strong><p>Implement basic functionality first</p></div>
+                <div class="step-box"><span class="step-number">3</span><strong>Test</strong><p>Verify each feature works</p></div>
+                <div class="step-box"><span class="step-number">4</span><strong>Refine</strong><p>Improve code quality and UI</p></div>
+                <div class="step-box"><span class="step-number">5</span><strong>Extras</strong><p>Add nice-to-have features</p></div>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+            <h1>🧪 Testing</h1>
+            <p class="subtitle">Ensure Your Project Works Correctly</p>
+            <div class="warning">
+                <h3>⚠️ Without Testing...</h3>
+                <p>You'll waste time fixing bugs later and never be sure if your code really works!</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🔍 Testing Strategies</div>
+                <div class="grid-2">
+                    <div class="card"><h3>Manual Testing</h3><ul><li>Run your code</li><li>Try different inputs</li><li>Check edge cases</li><li>Document test cases</li></ul></div>
+                    <div class="card"><h3>Automated Testing</h3><ul><li>Unit tests (pytest)</li><li>Integration tests</li><li>Test coverage</li><li>CI/CD pipelines</li></ul></div>
+                </div>
+            </div>
+            <div class="highlight">
+                <h3>💡 Test Early, Test Often</h3>
+                <p>Write tests as you develop, not after! This catches bugs immediately when they're easiest to fix.</p>
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+            <h1>📚 Documentation</h1>
+            <p class="subtitle">Help Others Understand Your Project</p>
+            <div class="story-section">
+                <h2>Why Document?</h2>
+                <p>Good documentation helps:</p>
+                <ul>
+                    <li><strong>You</strong> remember how it works later</li>
+                    <li><strong>Others</strong> use your project</li>
+                    <li><strong>Employers</strong> evaluate your skills</li>
+                </ul>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">📝 Essential Documentation</div>
+                <div class="step-box"><span class="step-number">1</span><strong>README.md</strong><p>Project overview, setup, usage</p></div>
+                <div class="step-box"><span class="step-number">2</span><strong>Code Comments</strong><p>Explain complex logic</p></div>
+                <div class="step-box"><span class="step-number">3</span><strong>Docstrings</strong><p>Function/module descriptions</p></div>
+                <div class="step-box"><span class="step-number">4</span><strong>Examples</strong><p>Show common usage patterns</p></div>
+            </div>
+            <div class="highlight">
+                <h3>💡 Documentation Tips</h3>
+                <p>Write docs as if explaining to your future self who forgot everything about this project!</p>
+            </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide">
+            <h1>🚀 Deployment</h1>
+            <p class="subtitle">Share Your Project With the World</p>
+            <div class="story-section">
+                <h2>Why Deploy?</h2>
+                <p>Deployment makes your project:</p>
+                <ul>
+                    <li><strong>Accessible</strong> to others</li>
+                    <li><strong>Testable</strong> in real environments</li>
+                    <li><strong>Portfolio-ready</strong> for job applications</li>
+                </ul>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">📦 Deployment Options</div>
+                <div class="grid-3">
+                    <div class="card"><h3>PyPI</h3><p>Package for pip installation</p></div>
+                    <div class="card"><h3>GitHub</h3><p>Share source code</p></div>
+                    <div class="card"><h3>Docker</h3><p>Containerized deployment</p></div>
+                    <div class="card"><h3>Web Services</h3><p>Render, Vercel, etc.</p></div>
+                    <div class="card"><h3>Executable</h3><p>PyInstaller, cx_Freeze</p></div>
+                    <div class="card"><h3>Cloud</h3><p>AWS, GCP, Azure</p></div>
+                </div>
+            </div>
+            <div class="highlight">
+                <h3>💡 Pro Tip</h3>
+                <p>Even if you don't deploy publicly, use Git to track your progress and backup your work!</p>
+            </div>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="slide">
+            <h1>🎓 Next Steps</h1>
+            <p class="subtitle">Continue Your Python Journey</p>
+            <div class="story-section">
+                <h2>Project Completed - What Now?</h2>
+                <p>Congratulations! But the learning never stops:</p>
+                <ul>
+                    <li><strong>Reflect</strong> on what you learned</li>
+                    <li><strong>Improve</strong> based on feedback</li>
+                    <li><strong>Share</strong> with others</li>
+                    <li><strong>Start</strong> your next project!</li>
+                </ul>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🚀 Advanced Topics to Explore</div>
+                <div class="grid-3">
+                    <div class="card"><h3>Web Development</h3><p>Flask, Django, FastAPI</p></div>
+                    <div class="card"><h3>Data Science</h3><p>Pandas, NumPy, ML</p></div>
+                    <div class="card"><h3>Automation</h3><p>Scripting, Bots</p></div>
+                    <div class="card"><h3>Games</h3><p>Pygame, Arcade</p></div>
+                    <div class="card"><h3>GUI Apps</h3><p>Tkinter, PyQt</p></div>
+                    <div class="card"><h3>DevOps</h3><p>Docker, CI/CD</p></div>
+                </div>
+            </div>
+            <div class="highlight">
+                <h3>💡 Final Advice</h3>
+                <p>The best way to learn is by building. Start simple, iterate, and gradually tackle more complex projects!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">⬅️ Previous</button>
+        <span class="slide-counter" id="counter">1 / 8</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next ➡️</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 8;
+
+        function updateSlide() {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+            
+            document.getElementById('progressBar').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+            document.getElementById('counter').textContent = (currentSlide + 1) + ' / ' + totalSlides;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>

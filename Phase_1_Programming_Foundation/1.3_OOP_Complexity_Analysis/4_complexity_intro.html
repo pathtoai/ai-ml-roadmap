@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complexity Part 1: Time & Space Complexity</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); overflow: hidden; height: 100vh; }
+        .container { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+        .slide { display: none; width: 100%; height: calc(100vh - 80px); padding: 40px 60px;
+            background: white; overflow-y: auto; animation: fadeIn 0.5s ease-in; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.5em; color: #06b6d4; margin-bottom: 10px; text-align: center; }
+        .subtitle { text-align: center; color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .story-section { background: linear-gradient(135deg, #cffafe 0%, #a5f3fc 100%);
+            padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #06b6d4; }
+        .story-section h2 { color: #333; margin-bottom: 15px; }
+        .story-section p { line-height: 1.8; font-size: 1.1em; color: #444; }
+        .demo-box { background: #f8f9fa; border: 2px solid #06b6d4; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .demo-title { font-size: 1.4em; color: #06b6d4; margin-bottom: 15px; font-weight: bold; }
+        button { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); color: white; border: none;
+            padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1em; transition: transform 0.2s; margin: 5px; }
+        button:hover { transform: scale(1.05); }
+        input { padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; margin: 10px 5px; width: 150px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; border: 2px solid #06b6d4; }
+        .highlight { background: #fef3c7; padding: 20px; border-radius: 10px; border-left: 4px solid #f59e0b; margin: 20px 0; }
+        .navigation { position: fixed; bottom: 0; left: 0; right: 0; height: 80px;
+            background: rgba(6, 182, 212, 0.95); display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .nav-btn { background: white; color: #06b6d4; padding: 12px 30px; border-radius: 25px; border: none;
+            cursor: pointer; font-size: 1em; font-weight: bold; transition: all 0.3s; text-decoration: none; }
+        .nav-btn:hover { transform: scale(1.05); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, #06b6d4 0%, #0891b2 100%); transition: width 0.3s; z-index: 1000; }
+        .slide-counter { color: white; font-size: 1em; font-weight: bold; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; line-height: 1.6; font-size: 0.9em; }
+        .python-keyword { color: #f59e0b; }
+        .python-string { color: #10b981; }
+        .python-number { color: #8b5cf6; }
+        .python-comment { color: #6b7280; }
+        .python-function { color: #3b82f6; }
+        code { background: #1e293b; color: #10b981; padding: 4px 8px; border-radius: 4px; font-family: 'Courier New', monospace; }
+        .complexity-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .complexity-table th, .complexity-table td { padding: 12px; text-align: left; border: 1px solid #ddd; }
+        .complexity-table th { background: #06b6d4; color: white; }
+        .complexity-table tr:nth-child(even) { background: #f8f9fa; }
+        .complexity-good { color: #10b981; font-weight: bold; }
+        .complexity-ok { color: #f59e0b; font-weight: bold; }
+        .complexity-bad { color: #dc2626; font-weight: bold; }
+        .output-box { background: #1e293b; color: #10b981; padding: 20px; border-radius: 8px; margin-top: 15px;
+            border: 2px solid #06b6d4; min-height: 60px; font-family: 'Courier New', monospace; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="container">
+        <!-- Slide 1: Time Complexity -->
+        <div class="slide active">
+            <h1>⏱️ Time Complexity</h1>
+            <p class="subtitle">How Fast Does Your Code Run?</p>
+            <div class="story-section">
+                <h2>Why Time Complexity Matters</h2>
+                <p>You write two functions that both find the maximum number in a list. One takes 1 second with 1000 items. The other takes 10 minutes. Which is better?</p>
+                <p style="margin-top: 15px;"><strong>Time complexity</strong> measures how the runtime grows as input size increases. It's not about exact seconds—it's about the <strong>growth rate</strong>.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">📊 Common Time Complexities</div>
+                <table class="complexity-table">
+                    <thead>
+                        <tr><th>Complexity</th><th>Name</th><th>Example</th><th>n=10</th><th>n=100</th><th>n=1000</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>O(1)</code></td><td>Constant</td><td>Array access</td><td>1</td><td>1</td><td>1</td></tr>
+                        <tr><td><code>O(log n)</code></td><td>Logarithmic</td><td>Binary search</td><td>3</td><td>7</td><td>10</td></tr>
+                        <tr><td><code>O(n)</code></td><td>Linear</td><td>Loop through array</td><td>10</td><td>100</td><td>1000</td></tr>
+                        <tr><td><code>O(n log n)</code></td><td>Linearithmic</td><td>Merge sort</td><td>30</td><td>664</td><td>9966</td></tr>
+                        <tr><td><code>O(n²)</code></td><td>Quadratic</td><td>Nested loops</td><td>100</td><td>10,000</td><td>1,000,000</td></tr>
+                        <tr><td><code>O(2ⁿ)</code></td><td>Exponential</td><td>Recursive Fibonacci</td><td>1024</td><td>∞</td><td>∞</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">💻 Analyzing Time Complexity</div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>O(1) - Constant</h4>
+                        <pre style="font-size: 0.85em;"><span class="python-keyword">def</span> <span class="python-function">get_first</span>(arr):
+    <span class="python-keyword">return</span> arr[<span class="python-number">0</span>]  <span class="python-comment"># Always 1 operation</span>
+
+<span class="python-comment"># Time: O(1)</span>
+<span class="python-comment"># No matter array size!</span></pre>
+                    </div>
+                    <div class="card">
+                        <h4>O(n) - Linear</h4>
+                        <pre style="font-size: 0.85em;"><span class="python-keyword">def</span> <span class="python-function">find_max</span>(arr):
+    max_val = arr[<span class="python-number">0</span>]
+    <span class="python-keyword">for</span> num <span class="python-keyword">in</span> arr:  <span class="python-comment"># n iterations</span>
+        <span class="python-keyword">if</span> num > max_val:
+            max_val = num
+    <span class="python-keyword">return</span> max_val
+
+<span class="python-comment"># Time: O(n)</span></pre>
+                    </div>
+                    <div class="card">
+                        <h4>O(n²) - Quadratic</h4>
+                        <pre style="font-size: 0.85em;"><span class="python-keyword">def</span> <span class="python-function">bubble_sort</span>(arr):
+    <span class="python-keyword">for</span> i <span class="python-keyword">in</span> <span class="python-function">range</span>(<span class="python-function">len</span>(arr)):  <span class="python-comment"># n times</span>
+        <span class="python-keyword">for</span> j <span class="python-keyword">in</span> <span class="python-function">range</span>(<span class="python-function">len</span>(arr)-<span class="python-number">1</span>):  <span class="python-comment"># n times</span>
+            <span class="python-keyword">if</span> arr[j] > arr[j+<span class="python-number">1</span>]:
+                arr[j], arr[j+<span class="python-number">1</span>] = arr[j+<span class="python-number">1</span>], arr[j]
+
+<span class="python-comment"># Time: O(n²)</span></pre>
+                    </div>
+                    <div class="card">
+                        <h4>O(log n) - Logarithmic</h4>
+                        <pre style="font-size: 0.85em;"><span class="python-keyword">def</span> <span class="python-function">binary_search</span>(arr, target):
+    left, right = <span class="python-number">0</span>, <span class="python-function">len</span>(arr) - <span class="python-number">1</span>
+    <span class="python-keyword">while</span> left <= right:
+        mid = (left + right) // <span class="python-number">2</span>
+        <span class="python-keyword">if</span> arr[mid] == target:
+            <span class="python-keyword">return</span> mid
+        <span class="python-keyword">elif</span> arr[mid] < target:
+            left = mid + <span class="python-number">1</span>
+        <span class="python-keyword">else</span>:
+            right = mid - <span class="python-number">1</span>
+
+<span class="python-comment"># Time: O(log n)</span></pre>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight">
+                <h3>🎯 Rules for Calculating Time Complexity</h3>
+                <ol style="margin-left: 25px; line-height: 2; margin-top: 10px;">
+                    <li><strong>Drop constants:</strong> O(2n) → O(n), O(500) → O(1)</li>
+                    <li><strong>Drop lower terms:</strong> O(n² + n) → O(n²)</li>
+                    <li><strong>Different inputs = different variables:</strong> O(a + b), not O(n)</li>
+                    <li><strong>Nested loops multiply:</strong> Two nested loops = O(n²)</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 2: Space Complexity -->
+        <div class="slide">
+            <h1>💾 Space Complexity</h1>
+            <p class="subtitle">How Much Memory Does Your Code Use?</p>
+            <div class="story-section">
+                <h2>Memory Matters Too</h2>
+                <p>A program might be fast but use so much memory it crashes your computer. Or it might be memory-efficient but slow. <strong>Space complexity</strong> measures memory usage as input grows.</p>
+                <p style="margin-top: 15px;">Good algorithms balance time and space. Sometimes you trade one for the other.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">💻 Space Complexity Examples</div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>O(1) - Constant Space</h4>
+                        <pre style="font-size: 0.85em;"><span class="python-keyword">def</span> <span class="python-function">sum_array</span>(arr):
+    total = <span class="python-number">0</span>  <span class="python-comment"># 1 variable</span>
+    <span class="python-keyword">for</span> num <span class="python-keyword">in</span> arr:
+        total += num
+    <span class="python-keyword">return</span> total
+
+<span class="python-comment"># Space: O(1)</span>
+<span class="python-comment"># Only uses 'total' variable</span>
+<span class="python-comment"># Doesn't grow with input!</span></pre>
+                    </div>
+                    <div class="card">
+                        <h4>O(n) - Linear Space</h4>
+                        <pre style="font-size: 0.85em;"><span class="python-keyword">def</span> <span class="python-function">double_array</span>(arr):
+    result = []  <span class="python-comment"># New array</span>
+    <span class="python-keyword">for</span> num <span class="python-keyword">in</span> arr:
+        result.append(num * <span class="python-number">2</span>)
+    <span class="python-keyword">return</span> result
+
+<span class="python-comment"># Space: O(n)</span>
+<span class="python-comment"># Creates array of size n</span></pre>
+                    </div>
+                    <div class="card">
+                        <h4>O(n) - Recursive Space</h4>
+                        <pre style="font-size: 0.85em;"><span class="python-keyword">def</span> <span class="python-function">factorial</span>(n):
+    <span class="python-keyword">if</span> n <= <span class="python-number">1</span>:
+        <span class="python-keyword">return</span> <span class="python-number">1</span>
+    <span class="python-keyword">return</span> n * factorial(n - <span class="python-number">1</span>)
+
+<span class="python-comment"># Space: O(n)</span>
+<span class="python-comment"># Call stack grows to n</span>
+<span class="python-comment"># Each call uses memory</span></pre>
+                    </div>
+                    <div class="card">
+                        <h4>O(n²) - Quadratic Space</h4>
+                        <pre style="font-size: 0.85em;"><span class="python-keyword">def</span> <span class="python-function">create_matrix</span>(n):
+    matrix = []
+    <span class="python-keyword">for</span> i <span class="python-keyword">in</span> <span class="python-function">range</span>(n):
+        row = []
+        <span class="python-keyword">for</span> j <span class="python-keyword">in</span> <span class="python-function">range</span>(n):
+            row.append(<span class="python-number">0</span>)
+        matrix.append(row)
+    <span class="python-keyword">return</span> matrix
+
+<span class="python-comment"># Space: O(n²)</span>
+<span class="python-comment"># n×n matrix</span></pre>
+                    </div>
+                </div>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎮 Interactive: Compare Complexities</div>
+                <div style="margin: 15px 0;">
+                    <label>Input Size (n):</label>
+                    <input type="range" id="sizeInput" min="1" max="100" value="10" style="width: 300px;">
+                    <span id="sizeValue">10</span>
+                    <button onclick="compareComplexities()">📊 Compare</button>
+                </div>
+                <div class="output-box" id="compareOutput">Move slider and click Compare</div>
+            </div>
+            <div class="highlight">
+                <h3>⚖️ Time vs Space Trade-offs</h3>
+                <ul style="margin-left: 25px; line-height: 2; margin-top: 10px;">
+                    <li><strong>Caching:</strong> Use more memory (space) to avoid recalculation (time)</li>
+                    <li><strong>In-place algorithms:</strong> Modify original data to save space</li>
+                    <li><strong>Recursion:</strong> Often elegant but uses call stack space</li>
+                    <li><strong>Dynamic Programming:</strong> Trade space for time by storing results</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <a href="3_inheritance.html" class="nav-btn">⬅️ Previous File</a>
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">⬅️ Previous</button>
+        <span class="slide-counter" id="counter">1 / 2</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next ➡️</button>
+        <a href="5_analysis_practice.html" class="nav-btn">Next File ➡️</a>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 2;
+        const slides = document.querySelectorAll('.slide');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) slide.classList.add('active');
+            });
+            document.getElementById('progressBar').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+            document.getElementById('counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlide(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        document.getElementById('sizeInput').addEventListener('input', (e) => {
+            document.getElementById('sizeValue').textContent = e.target.value;
+        });
+
+        function compareComplexities() {
+            const n = parseInt(document.getElementById('sizeInput').value);
+            const results = [
+                `Input Size: n = ${n}`,
+                ``,
+                `Time Complexities:`,
+                `O(1):        1 operation (constant)`,
+                `O(log n):    ${Math.ceil(Math.log2(n))} operations (logarithmic)`,
+                `O(n):        ${n} operations (linear)`,
+                `O(n log n):  ${Math.ceil(n * Math.log2(n))} operations (linearithmic)`,
+                `O(n²):       ${n * n} operations (quadratic)`,
+                `O(2ⁿ):       ${n <= 20 ? Math.pow(2, n) : '> 1 million'} operations (exponential)`,
+                ``,
+                `Space Complexities:`,
+                `O(1):        Few variables (constant memory)`,
+                `O(n):        ${n} items in memory (linear)`,
+                `O(n²):       ${n * n} items in memory (quadratic)`
+            ].join('\n');
+            document.getElementById('compareOutput').textContent = results;
+        }
+
+        updateSlide();
+    </script>
+</body>
+</html>

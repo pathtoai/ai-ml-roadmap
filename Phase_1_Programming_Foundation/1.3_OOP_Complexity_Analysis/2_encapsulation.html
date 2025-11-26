@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOP Part 2: Encapsulation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); overflow: hidden; height: 100vh; }
+        .container { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+        .slide { display: none; width: 100%; height: calc(100vh - 80px); padding: 40px 60px;
+            background: white; overflow-y: auto; animation: fadeIn 0.5s ease-in; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.5em; color: #ec4899; margin-bottom: 10px; text-align: center; }
+        .subtitle { text-align: center; color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .story-section { background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #ec4899; }
+        .story-section h2 { color: #333; margin-bottom: 15px; }
+        .story-section p { line-height: 1.8; font-size: 1.1em; color: #444; }
+        .demo-box { background: #f8f9fa; border: 2px solid #ec4899; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .demo-title { font-size: 1.4em; color: #ec4899; margin-bottom: 15px; font-weight: bold; }
+        button { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); color: white; border: none;
+            padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1em; transition: transform 0.2s; margin: 5px; }
+        button:hover { transform: scale(1.05); }
+        input { padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; margin: 10px 5px; width: 150px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; border: 2px solid #ec4899; }
+        .highlight { background: #fef3c7; padding: 20px; border-radius: 10px; border-left: 4px solid #f59e0b; margin: 20px 0; }
+        .navigation { position: fixed; bottom: 0; left: 0; right: 0; height: 80px;
+            background: rgba(236, 72, 153, 0.95); display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .nav-btn { background: white; color: #ec4899; padding: 12px 30px; border-radius: 25px; border: none;
+            cursor: pointer; font-size: 1em; font-weight: bold; transition: all 0.3s; text-decoration: none; }
+        .nav-btn:hover { transform: scale(1.05); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, #ec4899 0%, #be185d 100%); transition: width 0.3s; z-index: 1000; }
+        .slide-counter { color: white; font-size: 1em; font-weight: bold; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; line-height: 1.6; font-size: 0.9em; }
+        .python-keyword { color: #f59e0b; }
+        .python-string { color: #10b981; }
+        .python-number { color: #8b5cf6; }
+        .python-comment { color: #6b7280; }
+        .python-function { color: #3b82f6; }
+        .output-box { background: #1e293b; color: #10b981; padding: 20px; border-radius: 8px; margin-top: 15px;
+            border: 2px solid #ec4899; min-height: 60px; font-family: 'Courier New', monospace; white-space: pre-wrap; }
+        .account-display { background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border: 2px solid #ec4899;
+            padding: 20px; border-radius: 10px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="container">
+        <!-- Slide 1: Encapsulation -->
+        <div class="slide active">
+            <h1>🔐 Encapsulation</h1>
+            <p class="subtitle">Hiding Internal Details</p>
+            <div class="story-section">
+                <h2>What is Encapsulation?</h2>
+                <p>Think of a car. You press the gas pedal and it accelerates. You don't need to know about fuel injection, combustion, or transmission. The complex internals are <strong>hidden</strong>, and you interact through a simple interface (pedals, steering wheel).</p>
+                <p style="margin-top: 15px;"><strong>Encapsulation</strong> bundles data and methods together, hiding internal details and exposing only what's necessary. This protects data from accidental modification and makes code easier to use.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎮 Interactive: Bank Account with Encapsulation</div>
+                <div style="margin: 15px 0;">
+                    <input type="text" id="accountName" placeholder="Account holder">
+                    <input type="number" id="initialBalance" placeholder="Initial balance" value="1000">
+                    <button onclick="createAccount()">🏦 Create Account</button>
+                </div>
+                <div id="accountDisplay"></div>
+                <div style="margin: 15px 0;">
+                    <input type="number" id="amount" placeholder="Amount">
+                    <button onclick="deposit()">💰 Deposit</button>
+                    <button onclick="withdraw()">💸 Withdraw</button>
+                    <button onclick="checkBalance()">👁️ Check Balance</button>
+                </div>
+                <div class="output-box" id="accountOutput">Create an account to begin</div>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">💻 Encapsulation in Python</div>
+                <pre><span class="python-keyword">class</span> <span class="python-function">BankAccount</span>:
+    <span class="python-keyword">def</span> <span class="python-function">__init__</span>(<span class="python-keyword">self</span>, owner, balance=<span class="python-number">0</span>):
+        <span class="python-keyword">self</span>.owner = owner
+        <span class="python-keyword">self</span>.__balance = balance  <span class="python-comment"># Private attribute (double underscore)</span>
+    
+    <span class="python-comment"># Public method to deposit</span>
+    <span class="python-keyword">def</span> <span class="python-function">deposit</span>(<span class="python-keyword">self</span>, amount):
+        <span class="python-keyword">if</span> amount > <span class="python-number">0</span>:
+            <span class="python-keyword">self</span>.__balance += amount
+            <span class="python-keyword">return</span> <span class="python-string">f"Deposited ${amount}. New balance: ${self.__balance}"</span>
+        <span class="python-keyword">return</span> <span class="python-string">"Invalid amount"</span>
+    
+    <span class="python-comment"># Public method to withdraw</span>
+    <span class="python-keyword">def</span> <span class="python-function">withdraw</span>(<span class="python-keyword">self</span>, amount):
+        <span class="python-keyword">if</span> <span class="python-number">0</span> < amount <= <span class="python-keyword">self</span>.__balance:
+            <span class="python-keyword">self</span>.__balance -= amount
+            <span class="python-keyword">return</span> <span class="python-string">f"Withdrew ${amount}. New balance: ${self.__balance}"</span>
+        <span class="python-keyword">return</span> <span class="python-string">"Insufficient funds or invalid amount"</span>
+    
+    <span class="python-comment"># Getter method (controlled access)</span>
+    <span class="python-keyword">def</span> <span class="python-function">get_balance</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">return</span> <span class="python-keyword">self</span>.__balance
+
+<span class="python-comment"># Usage</span>
+account = BankAccount(<span class="python-string">"Alice"</span>, <span class="python-number">1000</span>)
+<span class="python-function">print</span>(account.deposit(<span class="python-number">500</span>))     <span class="python-comment"># Works: Deposited $500</span>
+<span class="python-function">print</span>(account.get_balance())     <span class="python-comment"># Works: 1500</span>
+<span class="python-comment"># account.__balance = 9999        # Doesn't work! Private attribute</span></pre>
+            </div>
+        </div>
+
+        <!-- Slide 2: Access Modifiers -->
+        <div class="slide">
+            <h1>🔑 Access Modifiers</h1>
+            <p class="subtitle">Controlling Visibility</p>
+            <div class="story-section">
+                <h2>Public, Protected, Private</h2>
+                <p>Python uses naming conventions to indicate access levels. While not strictly enforced like Java/C++, they signal intent to other developers.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">📝 Access Levels in Python</div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>🌍 Public</h3>
+                        <p style="margin: 10px 0;"><strong>Convention:</strong> Normal naming</p>
+                        <pre style="font-size: 0.85em;"><span class="python-keyword">class</span> <span class="python-function">Example</span>:
+    <span class="python-keyword">def</span> <span class="python-function">__init__</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">self</span>.public_var = <span class="python-number">10</span>
+    
+    <span class="python-keyword">def</span> <span class="python-function">public_method</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">return</span> <span class="python-string">"Accessible anywhere"</span>
+
+obj = Example()
+<span class="python-function">print</span>(obj.public_var)  <span class="python-comment"># Works</span></pre>
+                    </div>
+                    <div class="card">
+                        <h3>🔒 Protected</h3>
+                        <p style="margin: 10px 0;"><strong>Convention:</strong> Single underscore _</p>
+                        <pre style="font-size: 0.85em;"><span class="python-keyword">class</span> <span class="python-function">Example</span>:
+    <span class="python-keyword">def</span> <span class="python-function">__init__</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">self</span>._protected_var = <span class="python-number">20</span>
+    
+    <span class="python-keyword">def</span> <span class="python-function">_protected_method</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">return</span> <span class="python-string">"For internal use"</span>
+
+obj = Example()
+<span class="python-function">print</span>(obj._protected_var)  <span class="python-comment"># Works but discouraged</span></pre>
+                    </div>
+                    <div class="card">
+                        <h3>🔐 Private</h3>
+                        <p style="margin: 10px 0;"><strong>Convention:</strong> Double underscore __</p>
+                        <pre style="font-size: 0.85em;"><span class="python-keyword">class</span> <span class="python-function">Example</span>:
+    <span class="python-keyword">def</span> <span class="python-function">__init__</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">self</span>.__private_var = <span class="python-number">30</span>
+    
+    <span class="python-keyword">def</span> <span class="python-function">__private_method</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">return</span> <span class="python-string">"Truly hidden"</span>
+
+obj = Example()
+<span class="python-comment"># print(obj.__private_var)  # Error!</span></pre>
+                    </div>
+                    <div class="card">
+                        <h3>🎯 Best Practice</h3>
+                        <p style="margin: 10px 0;"><strong>Use getters/setters for controlled access:</strong></p>
+                        <pre style="font-size: 0.85em;"><span class="python-keyword">class</span> <span class="python-function">Person</span>:
+    <span class="python-keyword">def</span> <span class="python-function">__init__</span>(<span class="python-keyword">self</span>, age):
+        <span class="python-keyword">self</span>.__age = age
+    
+    <span class="python-comment"># Getter</span>
+    <span class="python-keyword">def</span> <span class="python-function">get_age</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">return</span> <span class="python-keyword">self</span>.__age
+    
+    <span class="python-comment"># Setter with validation</span>
+    <span class="python-keyword">def</span> <span class="python-function">set_age</span>(<span class="python-keyword">self</span>, age):
+        <span class="python-keyword">if</span> <span class="python-number">0</span> < age < <span class="python-number">150</span>:
+            <span class="python-keyword">self</span>.__age = age</pre>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight">
+                <h3>💡 Why Encapsulation Matters</h3>
+                <ul style="margin-left: 25px; line-height: 2; margin-top: 10px;">
+                    <li><strong>Data Protection:</strong> Prevent invalid states (negative balance)</li>
+                    <li><strong>Flexibility:</strong> Change internal implementation without breaking code</li>
+                    <li><strong>Maintainability:</strong> Clear interface, hidden complexity</li>
+                    <li><strong>Security:</strong> Control how data is accessed and modified</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <a href="1_oop_intro.html" class="nav-btn">⬅️ Previous File</a>
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">⬅️ Previous</button>
+        <span class="slide-counter" id="counter">1 / 2</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next ➡️</button>
+        <a href="3_inheritance.html" class="nav-btn">Next File ➡️</a>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 2;
+        const slides = document.querySelectorAll('.slide');
+        let account = null;
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) slide.classList.add('active');
+            });
+            document.getElementById('progressBar').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+            document.getElementById('counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlide(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        function createAccount() {
+            const name = document.getElementById('accountName').value.trim();
+            const balance = parseFloat(document.getElementById('initialBalance').value) || 0;
+            
+            if (name) {
+                account = {
+                    owner: name,
+                    balance: balance
+                };
+                document.getElementById('accountName').value = '';
+                renderAccount();
+                document.getElementById('accountOutput').textContent = `✅ Account created for ${name} with $${balance}`;
+            }
+        }
+
+        function renderAccount() {
+            const display = document.getElementById('accountDisplay');
+            if (!account) {
+                display.innerHTML = '<p style="color: #999; text-align: center; margin: 20px 0;">No account created</p>';
+                return;
+            }
+            display.innerHTML = `
+                <div class="account-display">
+                    <h4 style="color: #ec4899; margin-bottom: 10px;">🏦 Bank Account</h4>
+                    <p><strong>Owner:</strong> ${account.owner}</p>
+                    <p><strong>Balance:</strong> $${account.balance.toFixed(2)} (Private - use methods to access)</p>
+                </div>
+            `;
+        }
+
+        function deposit() {
+            if (!account) {
+                document.getElementById('accountOutput').textContent = '❌ Create an account first!';
+                return;
+            }
+            const amount = parseFloat(document.getElementById('amount').value);
+            if (amount > 0) {
+                account.balance += amount;
+                document.getElementById('amount').value = '';
+                renderAccount();
+                document.getElementById('accountOutput').textContent = `💰 Deposited $${amount}\nNew balance: $${account.balance.toFixed(2)}`;
+            } else {
+                document.getElementById('accountOutput').textContent = '❌ Invalid amount';
+            }
+        }
+
+        function withdraw() {
+            if (!account) {
+                document.getElementById('accountOutput').textContent = '❌ Create an account first!';
+                return;
+            }
+            const amount = parseFloat(document.getElementById('amount').value);
+            if (amount > 0 && amount <= account.balance) {
+                account.balance -= amount;
+                document.getElementById('amount').value = '';
+                renderAccount();
+                document.getElementById('accountOutput').textContent = `💸 Withdrew $${amount}\nNew balance: $${account.balance.toFixed(2)}`;
+            } else if (amount > account.balance) {
+                document.getElementById('accountOutput').textContent = '❌ Insufficient funds!';
+            } else {
+                document.getElementById('accountOutput').textContent = '❌ Invalid amount';
+            }
+        }
+
+        function checkBalance() {
+            if (!account) {
+                document.getElementById('accountOutput').textContent = '❌ Create an account first!';
+                return;
+            }
+            document.getElementById('accountOutput').textContent = `👁️ Current balance: $${account.balance.toFixed(2)}`;
+        }
+
+        updateSlide();
+        renderAccount();
+    </script>
+</body>
+</html>

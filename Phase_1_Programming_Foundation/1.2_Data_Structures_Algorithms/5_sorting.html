@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Part 5: Sorting Algorithms</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); overflow: hidden; height: 100vh; }
+        .container { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+        .slide { display: none; width: 100%; height: calc(100vh - 80px); padding: 40px 60px;
+            background: white; overflow-y: auto; animation: fadeIn 0.5s ease-in; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.5em; color: #8b5cf6; margin-bottom: 10px; text-align: center; }
+        .subtitle { text-align: center; color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .story-section { background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #8b5cf6; }
+        .story-section h2 { color: #333; margin-bottom: 15px; }
+        .story-section p { line-height: 1.8; font-size: 1.1em; color: #444; }
+        .demo-box { background: #f8f9fa; border: 2px solid #8b5cf6; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .demo-title { font-size: 1.4em; color: #8b5cf6; margin-bottom: 15px; font-weight: bold; }
+        button { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color: white; border: none;
+            padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1em; transition: transform 0.2s; margin: 5px; }
+        button:hover { transform: scale(1.05); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; border: 2px solid #8b5cf6; }
+        .visual-box { background: white; border: 2px solid #8b5cf6; border-radius: 8px; padding: 20px; margin: 15px 0;
+            min-height: 150px; display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
+        .bar { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); width: 30px; transition: all 0.3s;
+            display: flex; align-items: flex-end; justify-content: center; color: white; font-size: 0.8em; font-weight: bold; }
+        .bar.comparing { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .bar.swapping { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+        .bar.sorted { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .output-box { background: #1e293b; color: #10b981; padding: 20px; border-radius: 8px; margin-top: 15px;
+            border: 2px solid #8b5cf6; min-height: 60px; font-family: 'Courier New', monospace; white-space: pre-wrap; }
+        .step-indicator { background: #ede9fe; padding: 10px; border-radius: 6px; margin: 10px 0; font-family: 'Courier New', monospace; }
+        .navigation { position: fixed; bottom: 0; left: 0; right: 0; height: 80px;
+            background: rgba(139, 92, 246, 0.95); display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .nav-btn { background: white; color: #8b5cf6; padding: 12px 30px; border-radius: 25px; border: none;
+            cursor: pointer; font-size: 1em; font-weight: bold; transition: all 0.3s; text-decoration: none; }
+        .nav-btn:hover { transform: scale(1.05); }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, #8b5cf6 0%, #6d28d9 100%); transition: width 0.3s; z-index: 1000; }
+        .slide-counter { color: white; font-size: 1em; font-weight: bold; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; line-height: 1.6; font-size: 0.85em; }
+        .python-keyword { color: #f59e0b; }
+        .python-string { color: #10b981; }
+        .python-number { color: #8b5cf6; }
+        .python-comment { color: #6b7280; }
+        .python-function { color: #3b82f6; }
+        .complexity-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .complexity-table th, .complexity-table td { padding: 12px; text-align: left; border: 1px solid #ddd; }
+        .complexity-table th { background: #8b5cf6; color: white; }
+        .complexity-table tr:nth-child(even) { background: #f8f9fa; }
+        .complexity-good { color: #10b981; font-weight: bold; }
+        .complexity-ok { color: #f59e0b; font-weight: bold; }
+        .complexity-bad { color: #dc2626; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="container">
+        <!-- Slide 1: Bubble Sort -->
+        <div class="slide active">
+            <h1>🫧 Bubble Sort</h1>
+            <p class="subtitle">Simple but Slow - O(n²)</p>
+            <div class="story-section">
+                <h2>How Bubble Sort Works</h2>
+                <p>Bubble sort repeatedly steps through the list, compares adjacent elements, and swaps them if they're in the wrong order. Larger values "bubble up" to the end.</p>
+                <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n²) - nested loops<br>
+                <strong>Space Complexity:</strong> O(1) - sorts in place<br>
+                <strong>Stable:</strong> Yes - maintains relative order of equal elements<br>
+                <strong>When to use:</strong> Small datasets, educational purposes, nearly sorted data.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎮 Interactive Bubble Sort</div>
+                <div style="margin: 15px 0;">
+                    <button onclick="runBubbleSort()" id="bubbleBtn">🫧 Start Bubble Sort</button>
+                    <button onclick="generateBars()">🔄 New Random Array</button>
+                    <button onclick="stopSort()">⏹️ Stop</button>
+                </div>
+                <div class="visual-box" id="bubbleVisual"></div>
+                <div class="step-indicator" id="bubbleInfo">Click "New Random Array" to start</div>
+                <div class="output-box" id="bubbleOutput">Algorithm stats will appear here</div>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">💻 Bubble Sort Code</div>
+                <pre><span class="python-keyword">def</span> <span class="python-function">bubble_sort</span>(arr):
+    <span class="python-string">"""
+    Sort array using bubble sort algorithm.
+    Repeatedly swaps adjacent elements if they're in wrong order.
+    """</span>
+    n = <span class="python-function">len</span>(arr)
+    
+    <span class="python-comment"># Traverse through all array elements</span>
+    <span class="python-keyword">for</span> i <span class="python-keyword">in</span> <span class="python-function">range</span>(n):
+        swapped = <span class="python-keyword">False</span>
+        
+        <span class="python-comment"># Last i elements are already in place</span>
+        <span class="python-keyword">for</span> j <span class="python-keyword">in</span> <span class="python-function">range</span>(<span class="python-number">0</span>, n - i - <span class="python-number">1</span>):
+            <span class="python-comment"># Swap if element is greater than next</span>
+            <span class="python-keyword">if</span> arr[j] > arr[j + <span class="python-number">1</span>]:
+                arr[j], arr[j + <span class="python-number">1</span>] = arr[j + <span class="python-number">1</span>], arr[j]
+                swapped = <span class="python-keyword">True</span>
+        
+        <span class="python-comment"># If no swaps, array is sorted</span>
+        <span class="python-keyword">if</span> <span class="python-keyword">not</span> swapped:
+            <span class="python-keyword">break</span>
+    
+    <span class="python-keyword">return</span> arr
+
+<span class="python-comment"># Example</span>
+numbers = [<span class="python-number">64</span>, <span class="python-number">34</span>, <span class="python-number">25</span>, <span class="python-number">12</span>, <span class="python-number">22</span>, <span class="python-number">11</span>, <span class="python-number">90</span>]
+sorted_numbers = bubble_sort(numbers)
+<span class="python-function">print</span>(sorted_numbers)  <span class="python-comment"># [11, 12, 22, 25, 34, 64, 90]</span></pre>
+            </div>
+        </div>
+
+        <!-- Slide 2: Quick Sort -->
+        <div class="slide">
+            <h1>⚡ Quick Sort</h1>
+            <p class="subtitle">Fast & Efficient - O(n log n)</p>
+            <div class="story-section">
+                <h2>How Quick Sort Works</h2>
+                <p>Quick sort uses divide-and-conquer. Pick a "pivot" element, partition the array so smaller elements are on the left and larger on the right, then recursively sort both sides.</p>
+                <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n log n) average, O(n²) worst<br>
+                <strong>Space Complexity:</strong> O(log n) - recursive call stack<br>
+                <strong>Stable:</strong> No - may change relative order<br>
+                <strong>When to use:</strong> Large datasets, general-purpose sorting, when average case matters.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎮 Interactive Quick Sort</div>
+                <div style="margin: 15px 0;">
+                    <button onclick="runQuickSort()" id="quickBtn">⚡ Start Quick Sort</button>
+                    <button onclick="generateBars2()">🔄 New Random Array</button>
+                    <button onclick="stopSort()">⏹️ Stop</button>
+                </div>
+                <div class="visual-box" id="quickVisual"></div>
+                <div class="step-indicator" id="quickInfo">Click "New Random Array" to start</div>
+                <div class="output-box" id="quickOutput">Algorithm stats will appear here</div>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">💻 Quick Sort Code</div>
+                <pre><span class="python-keyword">def</span> <span class="python-function">quick_sort</span>(arr):
+    <span class="python-string">"""
+    Sort array using quick sort algorithm.
+    Uses divide-and-conquer with pivot partitioning.
+    """</span>
+    <span class="python-keyword">if</span> <span class="python-function">len</span>(arr) <= <span class="python-number">1</span>:
+        <span class="python-keyword">return</span> arr
+    
+    pivot = arr[<span class="python-function">len</span>(arr) // <span class="python-number">2</span>]  <span class="python-comment"># Choose middle element</span>
+    left = [x <span class="python-keyword">for</span> x <span class="python-keyword">in</span> arr <span class="python-keyword">if</span> x < pivot]
+    middle = [x <span class="python-keyword">for</span> x <span class="python-keyword">in</span> arr <span class="python-keyword">if</span> x == pivot]
+    right = [x <span class="python-keyword">for</span> x <span class="python-keyword">in</span> arr <span class="python-keyword">if</span> x > pivot]
+    
+    <span class="python-keyword">return</span> quick_sort(left) + middle + quick_sort(right)
+
+<span class="python-comment"># In-place version (more efficient)</span>
+<span class="python-keyword">def</span> <span class="python-function">quick_sort_inplace</span>(arr, low, high):
+    <span class="python-keyword">if</span> low < high:
+        pi = partition(arr, low, high)
+        quick_sort_inplace(arr, low, pi - <span class="python-number">1</span>)
+        quick_sort_inplace(arr, pi + <span class="python-number">1</span>, high)
+
+<span class="python-keyword">def</span> <span class="python-function">partition</span>(arr, low, high):
+    pivot = arr[high]
+    i = low - <span class="python-number">1</span>
+    <span class="python-keyword">for</span> j <span class="python-keyword">in</span> <span class="python-function">range</span>(low, high):
+        <span class="python-keyword">if</span> arr[j] < pivot:
+            i += <span class="python-number">1</span>
+            arr[i], arr[j] = arr[j], arr[i]
+    arr[i + <span class="python-number">1</span>], arr[high] = arr[high], arr[i + <span class="python-number">1</span>]
+    <span class="python-keyword">return</span> i + <span class="python-number">1</span></pre>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">📊 Sorting Algorithm Comparison</div>
+                <table class="complexity-table">
+                    <thead>
+                        <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable?</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Bubble Sort</td><td class="complexity-ok">O(n)</td><td class="complexity-bad">O(n²)</td><td class="complexity-bad">O(n²)</td><td class="complexity-good">O(1)</td><td>Yes</td></tr>
+                        <tr><td>Quick Sort</td><td class="complexity-ok">O(n log n)</td><td class="complexity-ok">O(n log n)</td><td class="complexity-bad">O(n²)</td><td class="complexity-ok">O(log n)</td><td>No</td></tr>
+                        <tr><td>Merge Sort</td><td class="complexity-ok">O(n log n)</td><td class="complexity-ok">O(n log n)</td><td class="complexity-ok">O(n log n)</td><td class="complexity-ok">O(n)</td><td>Yes</td></tr>
+                        <tr><td>Heap Sort</td><td class="complexity-ok">O(n log n)</td><td class="complexity-ok">O(n log n)</td><td class="complexity-ok">O(n log n)</td><td class="complexity-good">O(1)</td><td>No</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <a href="4_searching.html" class="nav-btn">⬅️ Previous File</a>
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">⬅️ Previous</button>
+        <span class="slide-counter" id="counter">1 / 2</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next ➡️</button>
+        <a href="6_hash_tables.html" class="nav-btn">Next File ➡️</a>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 2;
+        const slides = document.querySelectorAll('.slide');
+        let sortArray = [];
+        let sortArray2 = [];
+        let sorting = false;
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) slide.classList.add('active');
+            });
+            document.getElementById('progressBar').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+            document.getElementById('counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlide(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        function generateBars() {
+            sortArray = Array.from({length: 12}, () => Math.floor(Math.random() * 80) + 20);
+            renderBars('bubbleVisual', sortArray);
+            document.getElementById('bubbleInfo').textContent = `Array generated: ${sortArray.join(', ')}`;
+            document.getElementById('bubbleOutput').textContent = 'Click "Start Bubble Sort" to begin';
+        }
+
+        function generateBars2() {
+            sortArray2 = Array.from({length: 12}, () => Math.floor(Math.random() * 80) + 20);
+            renderBars('quickVisual', sortArray2);
+            document.getElementById('quickInfo').textContent = `Array generated: ${sortArray2.join(', ')}`;
+            document.getElementById('quickOutput').textContent = 'Click "Start Quick Sort" to begin';
+        }
+
+        function renderBars(containerId, arr, comparing = [], swapping = [], sortedIdxs = []) {
+            const container = document.getElementById(containerId);
+            if (arr.length === 0) {
+                container.innerHTML = '<p style="color: #999;">Click "New Random Array"</p>';
+                return;
+            }
+            const maxVal = Math.max(...arr);
+            container.innerHTML = arr.map((val, idx) => {
+                let className = 'bar';
+                if (comparing.includes(idx)) className += ' comparing';
+                if (swapping.includes(idx)) className += ' swapping';
+                if (sortedIdxs.includes(idx)) className += ' sorted';
+                const height = (val / maxVal) * 120;
+                return `<div class="${className}" style="height: ${height}px;">${val}</div>`;
+            }).join('');
+        }
+
+        function stopSort() {
+            sorting = false;
+        }
+
+        async function runBubbleSort() {
+            if (sortArray.length === 0 || sorting) return;
+            sorting = true;
+            document.getElementById('bubbleBtn').disabled = true;
+            
+            const arr = [...sortArray];
+            const n = arr.length;
+            let comparisons = 0, swaps = 0;
+            
+            for (let i = 0; i < n && sorting; i++) {
+                let swapped = false;
+                for (let j = 0; j < n - i - 1 && sorting; j++) {
+                    comparisons++;
+                    renderBars('bubbleVisual', arr, [j, j+1], [], Array.from({length: i}, (_, k) => n - 1 - k));
+                    await new Promise(resolve => setTimeout(resolve, 300));
+                    
+                    if (arr[j] > arr[j + 1]) {
+                        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+                        swaps++;
+                        swapped = true;
+                        renderBars('bubbleVisual', arr, [], [j, j+1], Array.from({length: i}, (_, k) => n - 1 - k));
+                        await new Promise(resolve => setTimeout(resolve, 300));
+                    }
+                }
+                if (!swapped) break;
+            }
+            
+            if (sorting) {
+                renderBars('bubbleVisual', arr, [], [], Array.from({length: n}, (_, i) => i));
+                document.getElementById('bubbleOutput').textContent = 
+                    `✅ Sorting complete!\nComparisons: ${comparisons}\nSwaps: ${swaps}\nTime Complexity: O(n²)`;
+            }
+            document.getElementById('bubbleBtn').disabled = false;
+            sorting = false;
+        }
+
+        async function runQuickSort() {
+            if (sortArray2.length === 0 || sorting) return;
+            sorting = true;
+            document.getElementById('quickBtn').disabled = true;
+            
+            const arr = [...sortArray2];
+            let comparisons = 0;
+            
+            async function quickSortHelper(low, high) {
+                if (low < high && sorting) {
+                    const pi = await partition(low, high);
+                    await quickSortHelper(low, pi - 1);
+                    await quickSortHelper(pi + 1, high);
+                }
+            }
+            
+            async function partition(low, high) {
+                const pivot = arr[high];
+                let i = low - 1;
+                
+                for (let j = low; j < high && sorting; j++) {
+                    comparisons++;
+                    renderBars('quickVisual', arr, [j, high]);
+                    await new Promise(resolve => setTimeout(resolve, 300));
+                    
+                    if (arr[j] < pivot) {
+                        i++;
+                        [arr[i], arr[j]] = [arr[j], arr[i]];
+                        renderBars('quickVisual', arr, [], [i, j]);
+                        await new Promise(resolve => setTimeout(resolve, 300));
+                    }
+                }
+                [arr[i + 1], arr[high]] = [arr[high], arr[i + 1]];
+                return i + 1;
+            }
+            
+            await quickSortHelper(0, arr.length - 1);
+            
+            if (sorting) {
+                renderBars('quickVisual', arr, [], [], Array.from({length: arr.length}, (_, i) => i));
+                document.getElementById('quickOutput').textContent = 
+                    `✅ Sorting complete!\nComparisons: ${comparisons}\nTime Complexity: O(n log n) average`;
+            }
+            document.getElementById('quickBtn').disabled = false;
+            sorting = false;
+        }
+
+        updateSlide();
+        generateBars();
+        generateBars2();
+    </script>
+</body>
+</html>

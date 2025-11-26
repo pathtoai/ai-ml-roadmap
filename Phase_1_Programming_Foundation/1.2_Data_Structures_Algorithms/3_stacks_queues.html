@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Part 3: Stacks & Queues</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); overflow: hidden; height: 100vh; }
+        .container { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+        .slide { display: none; width: 100%; height: calc(100vh - 80px); padding: 40px 60px;
+            background: white; overflow-y: auto; animation: fadeIn 0.5s ease-in; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.5em; color: #8b5cf6; margin-bottom: 10px; text-align: center; }
+        .subtitle { text-align: center; color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .story-section { background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #8b5cf6; }
+        .story-section h2 { color: #333; margin-bottom: 15px; }
+        .story-section p { line-height: 1.8; font-size: 1.1em; color: #444; }
+        .demo-box { background: #f8f9fa; border: 2px solid #8b5cf6; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .demo-title { font-size: 1.4em; color: #8b5cf6; margin-bottom: 15px; font-weight: bold; }
+        button { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color: white; border: none;
+            padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1em; transition: transform 0.2s; margin: 5px; }
+        button:hover { transform: scale(1.05); }
+        input { padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; margin: 10px 0; width: 200px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; border: 2px solid #8b5cf6; }
+        .visual-box { background: white; border: 2px solid #8b5cf6; border-radius: 8px; padding: 20px; margin: 15px 0;
+            min-height: 300px; display: flex; align-items: stretch; gap: 10px; }
+        .stack-item, .queue-item { width: 100%; padding: 15px; background: #8b5cf6; color: white; margin: 5px 0;
+            border-radius: 8px; text-align: center; font-weight: bold; animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        .step-indicator { background: #ede9fe; padding: 10px; border-radius: 6px; margin: 10px 0; font-family: 'Courier New', monospace; }
+        .navigation { position: fixed; bottom: 0; left: 0; right: 0; height: 80px;
+            background: rgba(139, 92, 246, 0.95); display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .nav-btn { background: white; color: #8b5cf6; padding: 12px 30px; border-radius: 25px; border: none;
+            cursor: pointer; font-size: 1em; font-weight: bold; transition: all 0.3s; text-decoration: none; }
+        .nav-btn:hover { transform: scale(1.05); }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, #8b5cf6 0%, #6d28d9 100%); transition: width 0.3s; z-index: 1000; }
+        .slide-counter { color: white; font-size: 1em; font-weight: bold; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; line-height: 1.6; font-size: 0.9em; }
+        .python-keyword { color: #f59e0b; }
+        .python-string { color: #10b981; }
+        .python-number { color: #8b5cf6; }
+        .python-comment { color: #6b7280; }
+        .python-function { color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="container">
+        <!-- Slide 1: Stacks -->
+        <div class="slide active">
+            <h1>📚 Stacks (LIFO)</h1>
+            <p class="subtitle">Last In, First Out</p>
+            <div class="story-section">
+                <h2>What is a Stack?</h2>
+                <p>A stack is like a stack of plates. You add to the top and remove from the top. The last plate you put on is the first one you take off.</p>
+                <p style="margin-top: 15px;"><strong>Real-world uses:</strong> Function call stack, undo/redo operations, browser history, expression evaluation.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎮 Interactive Stack</div>
+                <div style="margin: 15px 0;">
+                    <input type="text" id="stackValue" placeholder="Enter value">
+                    <button onclick="stackPush()">⬆️ Push</button>
+                    <button onclick="stackPop()">⬇️ Pop</button>
+                    <button onclick="stackPeek()">👁️ Peek</button>
+                    <button onclick="stackClear()">🗑️ Clear</button>
+                </div>
+                <div class="visual-box" id="stackVisual" style="flex-direction: column-reverse; align-items: stretch;">
+                    <p style="color: #999; text-align: center;">Stack is empty</p>
+                </div>
+                <div class="step-indicator" id="stackInfo">Size: 0 | Top: None</div>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>📝 Stack Implementation</h3>
+                    <pre style="font-size: 0.85em;"><span class="python-keyword">class</span> <span class="python-function">Stack</span>:
+    <span class="python-keyword">def</span> <span class="python-function">__init__</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">self</span>.items = []
+    
+    <span class="python-keyword">def</span> <span class="python-function">push</span>(<span class="python-keyword">self</span>, item):
+        <span class="python-keyword">self</span>.items.append(item)  <span class="python-comment"># O(1)</span>
+    
+    <span class="python-keyword">def</span> <span class="python-function">pop</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">if</span> <span class="python-keyword">not</span> <span class="python-keyword">self</span>.is_empty():
+            <span class="python-keyword">return</span> <span class="python-keyword">self</span>.items.pop()  <span class="python-comment"># O(1)</span>
+    
+    <span class="python-keyword">def</span> <span class="python-function">peek</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">if</span> <span class="python-keyword">not</span> <span class="python-keyword">self</span>.is_empty():
+            <span class="python-keyword">return</span> <span class="python-keyword">self</span>.items[<span class="python-number">-1</span>]  <span class="python-comment"># O(1)</span>
+    
+    <span class="python-keyword">def</span> <span class="python-function">is_empty</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">return</span> <span class="python-function">len</span>(<span class="python-keyword">self</span>.items) == <span class="python-number">0</span></pre>
+                </div>
+                <div class="card">
+                    <h3>🎯 Stack Use Cases</h3>
+                    <ul style="margin-left: 20px; line-height: 2;">
+                        <li><strong>Function Calls:</strong> Call stack in programming</li>
+                        <li><strong>Undo/Redo:</strong> Text editors, Photoshop</li>
+                        <li><strong>Browser History:</strong> Back button navigation</li>
+                        <li><strong>Expression Eval:</strong> Parsing math expressions</li>
+                        <li><strong>Backtracking:</strong> Maze solving, DFS</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Queues -->
+        <div class="slide">
+            <h1>🚶 Queues (FIFO)</h1>
+            <p class="subtitle">First In, First Out</p>
+            <div class="story-section">
+                <h2>What is a Queue?</h2>
+                <p>A queue is like a line at a store. The first person in line is the first person served. Fair and orderly!</p>
+                <p style="margin-top: 15px;"><strong>Real-world uses:</strong> Task scheduling, print queue, breadth-first search, message queues, customer service.</p>
+            </div>
+            <div class="demo-box">
+                <div class="demo-title">🎮 Interactive Queue</div>
+                <div style="margin: 15px 0;">
+                    <input type="text" id="queueValue" placeholder="Enter value">
+                    <button onclick="queueEnqueue()">➡️ Enqueue</button>
+                    <button onclick="queueDequeue()">⬅️ Dequeue</button>
+                    <button onclick="queuePeek()">👁️ Peek Front</button>
+                    <button onclick="queueClear()">🗑️ Clear</button>
+                </div>
+                <div class="visual-box" id="queueVisual" style="flex-direction: column; align-items: stretch;">
+                    <p style="color: #999; text-align: center;">Queue is empty</p>
+                </div>
+                <div class="step-indicator" id="queueInfo">Size: 0 | Front: None | Rear: None</div>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>📝 Queue Implementation</h3>
+                    <pre style="font-size: 0.85em;"><span class="python-keyword">from</span> collections <span class="python-keyword">import</span> deque
+
+<span class="python-keyword">class</span> <span class="python-function">Queue</span>:
+    <span class="python-keyword">def</span> <span class="python-function">__init__</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">self</span>.items = deque()
+    
+    <span class="python-keyword">def</span> <span class="python-function">enqueue</span>(<span class="python-keyword">self</span>, item):
+        <span class="python-keyword">self</span>.items.append(item)  <span class="python-comment"># O(1)</span>
+    
+    <span class="python-keyword">def</span> <span class="python-function">dequeue</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">if</span> <span class="python-keyword">not</span> <span class="python-keyword">self</span>.is_empty():
+            <span class="python-keyword">return</span> <span class="python-keyword">self</span>.items.popleft()  <span class="python-comment"># O(1)</span>
+    
+    <span class="python-keyword">def</span> <span class="python-function">peek</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">if</span> <span class="python-keyword">not</span> <span class="python-keyword">self</span>.is_empty():
+            <span class="python-keyword">return</span> <span class="python-keyword">self</span>.items[<span class="python-number">0</span>]  <span class="python-comment"># O(1)</span>
+    
+    <span class="python-keyword">def</span> <span class="python-function">is_empty</span>(<span class="python-keyword">self</span>):
+        <span class="python-keyword">return</span> <span class="python-function">len</span>(<span class="python-keyword">self</span>.items) == <span class="python-number">0</span></pre>
+                </div>
+                <div class="card">
+                    <h3>🎯 Queue Use Cases</h3>
+                    <ul style="margin-left: 20px; line-height: 2;">
+                        <li><strong>Task Scheduling:</strong> OS process scheduling</li>
+                        <li><strong>Print Queue:</strong> Managing print jobs</li>
+                        <li><strong>BFS:</strong> Breadth-first graph traversal</li>
+                        <li><strong>Message Queue:</strong> Async communication</li>
+                        <li><strong>Customer Service:</strong> Call center queues</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <a href="2_arrays_lists.html" class="nav-btn">⬅️ Previous File</a>
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">⬅️ Previous</button>
+        <span class="slide-counter" id="counter">1 / 2</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next ➡️</button>
+        <a href="4_searching.html" class="nav-btn">Next File ➡️</a>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 2;
+        const slides = document.querySelectorAll('.slide');
+        let stack = [];
+        let queue = [];
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) slide.classList.add('active');
+            });
+            document.getElementById('progressBar').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+            document.getElementById('counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlide(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        function renderStack() {
+            const visual = document.getElementById('stackVisual');
+            if (stack.length === 0) {
+                visual.innerHTML = '<p style="color: #999; text-align: center;">Stack is empty</p>';
+            } else {
+                visual.innerHTML = stack.map(val => `<div class="stack-item">${val}</div>`).reverse().join('');
+            }
+            const top = stack.length > 0 ? stack[stack.length - 1] : 'None';
+            document.getElementById('stackInfo').textContent = `Size: ${stack.length} | Top: ${top}`;
+        }
+
+        function stackPush() {
+            const val = document.getElementById('stackValue').value;
+            if (val) {
+                stack.push(val);
+                document.getElementById('stackValue').value = '';
+                renderStack();
+            }
+        }
+
+        function stackPop() {
+            if (stack.length > 0) {
+                const popped = stack.pop();
+                alert(`Popped: ${popped}`);
+                renderStack();
+            }
+        }
+
+        function stackPeek() {
+            if (stack.length > 0) {
+                alert(`Top element: ${stack[stack.length - 1]}`);
+            } else {
+                alert('Stack is empty!');
+            }
+        }
+
+        function stackClear() {
+            stack = [];
+            renderStack();
+        }
+
+        function renderQueue() {
+            const visual = document.getElementById('queueVisual');
+            if (queue.length === 0) {
+                visual.innerHTML = '<p style="color: #999; text-align: center;">Queue is empty</p>';
+            } else {
+                visual.innerHTML = queue.map((val, idx) => 
+                    `<div class="queue-item">${val} ${idx === 0 ? '← Front' : idx === queue.length - 1 ? '← Rear' : ''}</div>`
+                ).join('');
+            }
+            const front = queue.length > 0 ? queue[0] : 'None';
+            const rear = queue.length > 0 ? queue[queue.length - 1] : 'None';
+            document.getElementById('queueInfo').textContent = `Size: ${queue.length} | Front: ${front} | Rear: ${rear}`;
+        }
+
+        function queueEnqueue() {
+            const val = document.getElementById('queueValue').value;
+            if (val) {
+                queue.push(val);
+                document.getElementById('queueValue').value = '';
+                renderQueue();
+            }
+        }
+
+        function queueDequeue() {
+            if (queue.length > 0) {
+                const dequeued = queue.shift();
+                alert(`Dequeued: ${dequeued}`);
+                renderQueue();
+            }
+        }
+
+        function queuePeek() {
+            if (queue.length > 0) {
+                alert(`Front element: ${queue[0]}`);
+            } else {
+                alert('Queue is empty!');
+            }
+        }
+
+        function queueClear() {
+            queue = [];
+            renderQueue();
+        }
+
+        updateSlide();
+        renderStack();
+        renderQueue();
+    </script>
+</body>
+</html>

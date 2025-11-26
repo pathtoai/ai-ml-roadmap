@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science Tools</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); overflow: hidden; height: 100vh; }
+        .container { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+        .slide { display: none; width: 100%; height: calc(100vh - 80px); padding: 40px 60px;
+            background: white; overflow-y: auto; animation: fadeIn 0.5s ease-in; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.5em; color: #3b82f6; margin-bottom: 10px; text-align: center; }
+        .subtitle { text-align: center; color: #666; font-size: 1.2em; margin-bottom: 30px; }
+        .story-section { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #3b82f6; }
+        .story-section h2 { color: #333; margin-bottom: 15px; }
+        .story-section p { line-height: 1.8; font-size: 1.1em; color: #444; }
+        .demo-box { background: #f8f9fa; border: 2px solid #3b82f6; border-radius: 12px; padding: 25px; margin: 20px 0; }
+        .demo-title { font-size: 1.4em; color: #3b82f6; margin-bottom: 15px; font-weight: bold; }
+        button { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: white; border: none;
+            padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1em; transition: transform 0.2s; margin: 5px; }
+        button:hover { transform: scale(1.05); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; border: 2px solid #3b82f6; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .highlight { background: #fef3c7; padding: 20px; border-radius: 10px; border-left: 4px solid #f59e0b; margin: 20px 0; }
+        .navigation { position: fixed; bottom: 0; left: 0; right: 0; height: 80px;
+            background: rgba(59, 130, 246, 0.95); display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .nav-btn { background: white; color: #3b82f6; padding: 12px 30px; border-radius: 25px; border: none;
+            cursor: pointer; font-size: 1em; font-weight: bold; transition: all 0.3s; }
+        .nav-btn:hover { transform: scale(1.05); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%); transition: width 0.3s; z-index: 1000; }
+        .slide-counter { color: white; font-size: 1em; font-weight: bold; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; line-height: 1.6; font-size: 0.9em; }
+        .python-keyword { color: #f59e0b; }
+        .python-string { color: #10b981; }
+        .python-comment { color: #6b7280; }
+        .python-function { color: #3b82f6; }
+        code { background: #1e293b; color: #10b981; padding: 4px 8px; border-radius: 4px; font-family: 'Courier New', monospace; }
+        ul { margin-left: 20px; line-height: 2; }
+        .output-box { background: #f0fdf4; border: 2px solid #10b981; padding: 15px; border-radius: 8px; margin: 15px 0; }
+        .output-title { color: #059669; font-weight: bold; margin-bottom: 10px; }
+        .dataframe-preview { max-height: 300px; overflow: auto; margin: 15px 0; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="container" id="slideContainer"></div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">⬅️ Previous</button>
+        <span class="slide-counter" id="counter">1 / 8</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next ➡️</button>
+    </div>
+
+    <script>
+        const slides = [
+            // Slide 1: Welcome
+            `<div class="slide active">
+                <h1>📊 Data Science Tools</h1>
+                <p class="subtitle">Essential Python Libraries for Analysis & ML</p>
+                <div class="story-section">
+                    <h2>Why These Tools Matter</h2>
+                    <p>Data science combines programming, statistics, and domain expertise. Python has emerged as the leading language thanks to powerful libraries that make complex tasks simple.</p>
+                    <p style="margin-top: 15px;">These tools are used by companies like Google, Netflix, and NASA to analyze data, build models, and make data-driven decisions.</p>
+                    <p style="margin-top: 15px;">Mastering them will give you <strong>90% of what you need</strong> for real-world data science work!</p>
+                </div>
+                <div class="demo-box">
+                    <div class="demo-title">🎯 Tools You'll Master</div>
+                    <div class="grid-3">
+                        <div class="card"><h3>🔢 NumPy</h3><p>Numerical computing</p></div>
+                        <div class="card"><h3>🐼 Pandas</h3><p>Data manipulation</p></div>
+                        <div class="card"><h3>📈 Matplotlib</h3><p>Basic visualization</p></div>
+                        <div class="card"><h3>🎨 Seaborn</h3><p>Statistical plots</p></div>
+                        <div class="card"><h3>🤖 Scikit-learn</h3><p>Machine learning</p></div>
+                        <div class="card"><h3>📊 Jupyter</h3><p>Interactive analysis</p></div>
+                    </div>
+                </div>
+                <div class="highlight">
+                    <h3>💡 Key Insight</h3>
+                    <p>These libraries form the <strong>Python Data Science Stack</strong> - they're designed to work together seamlessly!</p>
+                </div>
+            </div>`,
+
+            // Slide 2: NumPy
+            `<div class="slide">
+                <h1>🔢 NumPy</h1>
+                <p class="subtitle">Numerical Computing Foundation</p>
+                <div class="story-section">
+                    <h2>What is NumPy?</h2>
+                    <p>NumPy is Python's fundamental package for scientific computing. It provides powerful N-dimensional arrays and tools for working with them.</p>
+                    <p style="margin-top: 15px;"><strong>Key Benefits:</strong> Fast operations, memory efficiency, vectorization, and integration with other libraries.</p>
+                </div>
+                <div class="demo-box">
+                    <div class="demo-title">💻 Basic NumPy Operations</div>
+                    <pre><span class="python-keyword">import</span> numpy <span class="python-keyword">as</span> np
+
+<span class="python-comment"># Create arrays</span>
+arr1d = np.array([1, 2, 3, 4, 5])
+arr2d = np.array([[1, 2, 3], [4, 5, 6]])
+zeros = np.zeros((3, 3))
+
+<span class="python-comment"># Array operations</span>
+print(arr1d * 2)      <span class="python-comment"># [2, 4, 6, 8, 10]</span>
+print(arr2d.sum())    <span class="python-comment"># 21</span>
+print(arr2d.mean())   <span class="python-comment"># 3.5</span>
+
+<span class="python-comment"># Linear algebra</span>
+A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+print(A @ B)          <span class="python-comment"># Matrix multiplication</span></pre>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>📝 Key Features</h3>
+                        <ul>
+                            <li>N-dimensional arrays</li>
+                            <li>Broadcasting operations</li>
+                            <li>Linear algebra</li>
+                            <li>Random number generation</li>
+                            <li>Fast vectorized operations</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🎯 Use Cases</h3>
+                        <ul>
+                            <li>Numerical computations</li>
+                            <li>Matrix operations</li>
+                            <li>Image processing</li>
+                            <li>Simulations</li>
+                            <li>ML model inputs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>`,
+
+            // Slide 3: Pandas
+            `<div class="slide">
+                <h1>🐼 Pandas</h1>
+                <p class="subtitle">Data Manipulation Made Easy</p>
+                <div class="story-section">
+                    <h2>Why Pandas?</h2>
+                    <p>Pandas provides high-performance, easy-to-use data structures (DataFrame, Series) and data analysis tools.</p>
+                    <p style="margin-top: 15px;">It's the <strong>Excel of Python</strong> - but much more powerful and programmable!</p>
+                </div>
+                <div class="demo-box">
+                    <div class="demo-title">💻 Basic Pandas Operations</div>
+                    <pre><span class="python-keyword">import</span> pandas <span class="python-keyword">as</span> pd
+
+<span class="python-comment"># Create DataFrame</span>
+data = {
+    <span class="python-string">'Name'</span>: [<span class="python-string">'Alice'</span>, <span class="python-string">'Bob'</span>, <span class="python-string">'Charlie'</span>],
+    <span class="python-string">'Age'</span>: [25, 30, 35],
+    <span class="python-string">'City'</span>: [<span class="python-string">'NYC'</span>, <span class="python-string">'London'</span>, <span class="python-string">'Tokyo'</span>]
+}
+df = pd.DataFrame(data)
+
+<span class="python-comment"># Basic operations</span>
+print(df.head())       <span class="python-comment"># First few rows</span>
+print(df.describe())   <span class="python-comment"># Statistics</span>
+print(df[<span class="python-string">'Age'</span>].mean()) <span class="python-comment"># Average age</span>
+
+<span class="python-comment"># Filtering</span>
+print(df[df[<span class="python-string">'Age'</span>] > 28])  <span class="python-comment"># People older than 28</span></pre>
+                </div>
+                <div class="demo-box">
+                    <div class="demo-title">📋 Reading Data</div>
+                    <pre><span class="python-comment"># Read from CSV</span>
+df = pd.read_csv(<span class="python-string">'data.csv'</span>)
+
+<span class="python-comment"># Read from Excel</span>
+df = pd.read_excel(<span class="python-string">'data.xlsx'</span>)
+
+<span class="python-comment"># Read from SQL</span>
+<span class="python-keyword">import</span> sqlite3
+conn = sqlite3.connect(<span class="python-string">'database.db'</span>)
+df = pd.read_sql(<span class="python-string">'SELECT * FROM users'</span>, conn)</pre>
+                </div>
+                <div class="highlight">
+                    <h3>💡 Pro Tip</h3>
+                    <p>Pandas DataFrames are built on NumPy arrays, combining NumPy's performance with convenient data manipulation.</p>
+                </div>
+            </div>`,
+
+            // Slide 4: Matplotlib & Seaborn
+            `<div class="slide">
+                <h1>📊 Visualization</h1>
+                <p class="subtitle">Matplotlib & Seaborn</p>
+                <div class="story-section">
+                    <h2>Why Visualization?</h2>
+                    <p>"A picture is worth a thousand words" - this is especially true in data science. Visualizations help you understand patterns, trends, and outliers in your data.</p>
+                </div>
+                <div class="grid-2">
+                    <div class="demo-box">
+                        <div class="demo-title">📈 Matplotlib (Basic)</div>
+                        <pre><span class="python-keyword">import</span> matplotlib.pyplot <span class="python-keyword">as</span> plt
+
+<span class="python-comment"># Line plot</span>
+x = [1, 2, 3, 4]
+y = [10, 20, 15, 25]
+plt.plot(x, y)
+plt.title(<span class="python-string">'Simple Line Plot'</span>)
+plt.xlabel(<span class="python-string">'X Axis'</span>)
+plt.ylabel(<span class="python-string">'Y Axis'</span>)
+plt.show()</pre>
+                    </div>
+                    <div class="demo-box">
+                        <div class="demo-title">🎨 Seaborn (Advanced)</div>
+                        <pre><span class="python-keyword">import</span> seaborn <span class="python-keyword">as</span> sns
+
+<span class="python-comment"># Load sample data</span>
+df = sns.load_dataset(<span class="python-string">'tips'</span>)
+
+<span class="python-comment"># Create a violin plot</span>
+sns.violinplot(x=<span class="python-string">'day'</span>, y=<span class="python-string">'total_bill'</span>, data=df)
+plt.title(<span class="python-string">'Daily Bill Distribution'</span>)
+plt.show()</pre>
+                    </div>
+                </div>
+                <div class="demo-box">
+                    <div class="demo-title">📊 Common Plot Types</div>
+                    <div class="grid-3">
+                        <div class="card">
+                            <h3>Line Plots</h3>
+                            <p>Trends over time</p>
+                        </div>
+                        <div class="card">
+                            <h3>Bar Charts</h3>
+                            <p>Category comparisons</p>
+                        </div>
+                        <div class="card">
+                            <h3>Histograms</h3>
+                            <p>Distribution of values</p>
+                        </div>
+                        <div class="card">
+                            <h3>Scatter Plots</h3>
+                            <p>Relationships between variables</p>
+                        </div>
+                        <div class="card">
+                            <h3>Box Plots</h3>
+                            <p>Statistical distribution</p>
+                        </div>
+                        <div class="card">
+                            <h3>Heatmaps</h3>
+                            <p>Matrix visualization</p>
+                        </div>
+                    </div>
+                </div>
+            </div>`,
+
+            // Slide 5: Scikit-learn
+            `<div class="slide">
+                <h1>🤖 Scikit-learn</h1>
+                <p class="subtitle">Machine Learning Made Accessible</p>
+                <div class="story-section">
+                    <h2>Why Scikit-learn?</h2>
+                    <p>Scikit-learn provides simple and efficient tools for predictive data analysis. It's built on NumPy, SciPy, and matplotlib.</p>
+                    <p style="margin-top: 15px;">Used by companies like Spotify, JP Morgan, and Booking.com for machine learning tasks.</p>
+                </div>
+                <div class="demo-box">
+                    <div class="demo-title">💻 ML Workflow Example</div>
+                    <pre><span class="python-keyword">from</span> sklearn <span class="python-keyword">import</span> datasets
+<span class="python-keyword">from</span> sklearn.model_selection <span class="python-keyword">import</span> train_test_split
+<span class="python-keyword">from</span> sklearn.ensemble <span class="python-keyword">import</span> RandomForestClassifier
+<span class="python-keyword">from</span> sklearn.metrics <span class="python-keyword">import</span> accuracy_score
+
+<span class="python-comment"># Load data</span>
+iris = datasets.load_iris()
+X, y = iris.data, iris.target
+
+<span class="python-comment"># Split data</span>
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+<span class="python-comment"># Train model</span>
+model = RandomForestClassifier()
+model.fit(X_train, y_train)
+
+<span class="python-comment"># Evaluate</span>
+predictions = model.predict(X_test)
+print(f<span class="python-string">"Accuracy: {accuracy_score(y_test, predictions)}"</span>)</pre>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>🔧 Key Features</h3>
+                        <ul>
+                            <li>Classification</li>
+                            <li>Regression</li>
+                            <li>Clustering</li>
+                            <li>Dimensionality reduction</li>
+                            <li>Model selection</li>
+                            <li>Preprocessing</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🎯 Algorithms</h3>
+                        <ul>
+                            <li>Linear Models</li>
+                            <li>Decision Trees</li>
+                            <li>SVM</li>
+                            <li>Neural Networks</li>
+                            <li>Ensemble Methods</li>
+                            <li>Clustering</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight">
+                    <h3>💡 Best Practice</h3>
+                    <p>Always split your data into training and test sets before modeling to evaluate performance properly!</p>
+                </div>
+            </div>`,
+
+            // Slide 6: Jupyter Notebooks
+            `<div class="slide">
+                <h1>📊 Jupyter Notebooks</h1>
+                <p class="subtitle">Interactive Data Science Environment</p>
+                <div class="story-section">
+                    <h2>Why Jupyter?</h2>
+                    <p>Jupyter Notebooks allow you to combine code, visualizations, and narrative text in a single document. They're perfect for exploratory analysis and sharing results.</p>
+                </div>
+                <div class="demo-box">
+                    <div class="demo-title">🚀 Getting Started</div>
+                    <pre><span class="python-comment"># Install Jupyter</span>
+pip install jupyter
+
+<span class="python-comment"># Launch notebook</span>
+jupyter notebook
+
+<span class="python-comment"># In a notebook cell:</span>
+<span class="python-comment"># Markdown cells for documentation</span>
+<span class="python-comment"># Code cells for execution</span>
+<span class="python-comment"># Magic commands (e.g., %matplotlib inline)</span></pre>
+                </div>
+                <div class="demo-box">
+                    <div class="demo-title">✨ Key Features</div>
+                    <div class="grid-3">
+                        <div class="card">
+                            <h3>Interactive</h3>
+                            <p>Run code in cells</p>
+                        </div>
+                        <div class="card">
+                            <h3>Visual</h3>
+                            <p>Embed plots & images</p>
+                        </div>
+                        <div class="card">
+                            <h3>Documented</h3>
+                            <p>Mix code & explanations</p>
+                        </div>
+                        <div class="card">
+                            <h3>Shareable</h3>
+                            <p>Export to HTML/PDF</p>
+                        </div>
+                        <div class="card">
+                            <h3>Extensible</h3>
+                            <p>Add widgets & plugins</p>
+                        </div>
+                        <div class="card">
+                            <h3>Multi-language</h3>
+                            <p>Supports R, Julia, etc.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="highlight">
+                    <h3>💡 Pro Tip</h3>
+                    <p>Use Jupyter for exploration, but move to scripts (.py files) for production code!</p>
+                </div>
+            </div>`,
+
+            // Slide 7: Data I/O
+            `<div class="slide">
+                <h1>📁 Data I/O</h1>
+                <p class="subtitle">Reading & Writing Data</p>
+                <div class="story-section">
+                    <h2>Data Formats</h2>
+                    <p>Data comes in many formats. Python's data science tools support reading and writing all common formats.</p>
+                </div>
+                <div class="demo-box">
+                    <div class="demo-title">📋 Common Formats</div>
+                    <pre><span class="python-comment"># CSV (Comma Separated Values)</span>
+df = pd.read_csv(<span class="python-string">'data.csv'</span>)
+df.to_csv(<span class="python-string">'output.csv'</span>, index=<span class="python-keyword">False</span>)
+
+<span class="python-comment"># Excel</span>
+df = pd.read_excel(<span class="python-string">'data.xlsx'</span>, sheet_name=<span class="python-string">'Sheet1'</span>)
+df.to_excel(<span class="python-string">'output.xlsx'</span>)
+
+<span class="python-comment"># JSON</span>
+df = pd.read_json(<span class="python-string">'data.json'</span>)
+df.to_json(<span class="python-string">'output.json'</span>)
+
+<span class="python-comment"># SQL Databases</span>
+<span class="python-keyword">import</span> sqlite3
+conn = sqlite3.connect(<span class="python-string">'database.db'</span>)
+df = pd.read_sql(<span class="python-string">'SELECT * FROM table'</span>, conn)
+df.to_sql(<span class="python-string">'new_table'</span>, conn)</pre>
+                </div>
+                <div class="demo-box">
+                    <div class="demo-title">📊 Binary Formats</div>
+                    <pre><span class="python-comment"># Pickle (Python serialization)</span>
+df.to_pickle(<span class="python-string">'data.pkl'</span>)
+df = pd.read_pickle(<span class="python-string">'data.pkl'</span>)
+
+<span class="python-comment"># HDF5 (Large datasets)</span>
+df.to_hdf(<span class="python-string">'data.h5'</span>, key=<span class="python-string">'df'</span>)
+df = pd.read_hdf(<span class="python-string">'data.h5'</span>, key=<span class="python-string">'df'</span>)
+
+<span class="python-comment"># Parquet (Columnar storage)</span>
+df.to_parquet(<span class="python-string">'data.parquet'</span>)
+df = pd.read_parquet(<span class="python-string">'data.parquet'</span>)</pre>
+                </div>
+                <div class="highlight">
+                    <h3>💡 Best Practice</h3>
+                    <p>For large datasets, use binary formats like Parquet or HDF5 - they're much faster and more efficient!</p>
+                </div>
+            </div>`,
+
+            // Slide 8: Summary
+            `<div class="slide">
+                <h1>🎓 Summary</h1>
+                <p class="subtitle">Your Data Science Toolkit</p>
+                <div class="demo-box">
+                    <div class="demo-title">🏆 What You Learned</div>
+                    <div class="grid-3">
+                        <div class="card">
+                            <h3>🔢 NumPy</h3>
+                            <p>Numerical computing</p>
+                        </div>
+                        <div class="card">
+                            <h3>🐼 Pandas</h3>
+                            <p>Data manipulation</p>
+                        </div>
+                        <div class="card">
+                            <h3>📈 Matplotlib</h3>
+                            <p>Basic plotting</p>
+                        </div>
+                        <div class="card">
+                            <h3>🎨 Seaborn</h3>
+                            <p>Statistical viz</p>
+                        </div>
+                        <div class="card">
+                            <h3>🤖 Scikit-learn</h3>
+                            <p>Machine learning</p>
+                        </div>
+                        <div class="card">
+                            <h3>📊 Jupyter</h3>
+                            <p>Interactive analysis</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-section">
+                    <h2>🚀 Next Steps</h2>
+                    <p><strong>Practice:</strong> Work with real datasets from Kaggle or government open data</p>
+                    <p style="margin-top: 10px;"><strong>Explore:</strong> More advanced visualization with Plotly or Bokeh</p>
+                    <p style="margin-top: 10px;"><strong>Learn:</strong> Deep learning with TensorFlow/PyTorch</p>
+                </div>
+                <div class="highlight">
+                    <h3>💡 Remember</h3>
+                    <p>These tools form the foundation of data science in Python. Mastering them will enable you to tackle most real-world data problems!</p>
+                </div>
+            </div>`
+        ];
+
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+        const container = document.getElementById('slideContainer');
+
+        function renderSlides() {
+            container.innerHTML = slides.join('');
+            updateSlide();
+        }
+
+        function updateSlide() {
+            const slideElements = document.querySelectorAll('.slide');
+            slideElements.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) slide.classList.add('active');
+            });
+            document.getElementById('progressBar').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+            document.getElementById('counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlide(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        renderSlides();
+    </script>
+</body>
+</html>
